@@ -1,0 +1,6 @@
+{
+  "name": "Al Malik Auction League",
+  "description": "Live multi-sport scores, broadcast streaming scoreboard, real-time player auction room, virtual currency wallets, player library with unique IDs, fantasy leagues, and team management analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
