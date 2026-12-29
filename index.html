@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Malik Auction League</title>
+  <meta name="description" content="Live multi-sport scores, player auction room, player library, match schedule, and team dashboard." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/images/crest.jpg" alt="Al Malik Crest" class="crest" />
+      <div>
+        <h1 class="brand-title">Al Malik Auction League</h1>
+        <p class="brand-sub">Cricket &bull; Football &bull; Kabaddi</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="userBadge" class="user-badge hidden"></span>
+      <button id="authBtn" class="btn btn-primary" type="button">Login</button>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" aria-label="Primary navigation">
+    <button class="tab active" data-tab="scoreboard">Scoreboard</button>
+    <button class="tab" data-tab="auction">Auction Room</button>
+    <button class="tab" data-tab="players">Player Library</button>
+    <button class="tab" data-tab="schedule">Match Schedule</button>
+    <button class="tab" data-tab="dashboard">Dashboard</button>
+  </nav>
+
+  <main class="container">
+    <!-- Scoreboard Stage -->
+    <section id="tab-scoreboard" class="tab-panel active">
+      <div class="hero" style="background-image: linear-gradient(120deg, rgba(15,23,42,.88), rgba(15,23,42,.55)), url('assets/images/hero.jpg');">
+        <div class="hero-content">
+          <span class="pill live-pill">&#9679; LIVE BROADCAST</span>
+          <h2>Season Broadcast &amp; Live Auction Hub</h2>
+          <p>Track multi-sport scores, run live bidding rounds, manage team purses, and publish schedules directly from your browser.</p>
+          <div class="hero-cta">
+            <button class="btn btn-accent" data-jump="auction">Enter Auction Room</button>
+            <button class="btn btn-outline-light" data-jump="players">Browse Players</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3 stats-row" id="summaryStats"></div>
+
+      <h3 class="section-title">Featured Live Matches</h3>
+      <div id="liveMatchesGrid" class="grid-2"></div>
+    </section>
+
+    <!-- Auction Room -->
+    <section id="tab-auction" class="tab-panel">
+      <div class="grid-auction">
+        <div class="card podium-card">
+          <div class="podium-banner" style="background-image: linear-gradient(180deg, rgba(15,23,42,.3), rgba(15,23,42,.88)), url('assets/images/podium.jpg');">
+            <span class="pill" id="lotStatusPill">READY</span>
+            <h2 id="lotPlayerName">Select a Player Lot</h2>
+            <p id="lotPlayerMeta" class="mono muted-light"></p>
+          </div>
+          <div class="podium-body">
+            <div class="bid-readout">
+              <div>
+                <span class="label">Current Bid</span>
+                <div id="currentBidAmount" class="bid-value mono tabular-nums">₹0</div>
+              </div>
+              <div>
+                <span class="label">Highest Bidder</span>
+                <div id="highestBidderName" class="bid-team">—</div>
+              </div>
+            </div>
+
+            <div class="bid-controls">
+              <label for="teamSelect">Bidding Team</label>
+              <select id="teamSelect"></select>
+              <div class="quick-bids">
+                <button class="btn btn-secondary" data-inc="50000">+₹50K</button>
+                <button class="btn btn-secondary" data-inc="100000">+₹1L</button>
+                <button class="btn btn-secondary" data-inc="250000">+₹2.5L</button>
+                <button class="btn btn-secondary" data-inc="500000">+₹5L</button>
+              </div>
+              <div class="custom-bid-row">
+                <input id="customBidInput" type="number" min="0" step="10000" placeholder="Custom bid amount" />
+                <button id="placeBidBtn" class="btn btn-accent" type="button">Place Bid</button>
+              </div>
+            </div>
+
+            <div id="devAuctionControls" class="dev-bar hidden">
+              <button id="markSoldBtn" class="btn btn-success" type="button">Mark SOLD</button>
+              <button id="markUnsoldBtn" class="btn btn-danger" type="button">Mark UNSOLD</button>
+              <button id="nextLotBtn" class="btn btn-outline" type="button">Next Player</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <h3>Available Lots</h3>
+            <div id="lotQueue" class="lot-queue"></div>
+          </div>
+          <div class="card">
+            <h3>Live Bid History</h3>
+            <ul id="bidHistoryList" class="bid-history"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Player Library -->
+    <section id="tab-players" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Player Library</h2>
+          <p class="muted">Filter by sport or manage the auction pool (Developer login required to add/remove).</p>
+        </div>
+        <div class="filters">
+          <select id="sportFilter">
+            <option value="all">All Sports</option>
+            <option value="Cricket">Cricket</option>
+            <option value="Football">Football</option>
+            <option value="Kabaddi">Kabaddi</option>
+          </select>
+          <input id="playerSearch" type="search" placeholder="Search name or ID..." />
+        </div>
+      </div>
+
+      <div id="addPlayerCard" class="card hidden">
+        <h3>Add New Player (Developer)</h3>
+        <form id="addPlayerForm" class="form-grid">
+          <input name="name" required placeholder="Player full name" />
+          <select name="sport" required>
+            <option value="Cricket">Cricket</option>
+            <option value="Football">Football</option>
+            <option value="Kabaddi">Kabaddi</option>
+          </select>
+          <input name="role" required placeholder="Role (e.g. All-Rounder, Raider, Striker)" />
+          <input name="basePrice" type="number" min="10000" step="10000" required placeholder="Base price (₹)" />
+          <button type="submit" class="btn btn-primary">Add Player</button>
+        </form>
+      </div>
+
+      <div id="playersGrid" class="grid-3"></div>
+    </section>
+
+    <!-- Match Schedule -->
+    <section id="tab-schedule" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Live Match Schedule &amp; Events</h2>
+          <p class="muted">Upcoming fixtures and live scores across all three sports.</p>
+        </div>
+      </div>
+
+      <div id="addMatchCard" class="card hidden">
+        <h3>Add Match Fixture (Developer)</h3>
+        <form id="addMatchForm" class="form-grid">
+          <input name="home" required placeholder="Home team" />
+          <input name="away" required placeholder="Away team" />
+          <select name="sport" required>
+            <option value="Cricket">Cricket</option>
+            <option value="Football">Football</option>
+            <option value="Kabaddi">Kabaddi</option>
+          </select>
+          <input name="time" required placeholder="Date &amp; time (e.g. Today, 7:30 PM)" />
+          <input name="venue" required placeholder="Venue" />
+          <button type="submit" class="btn btn-primary">Add Fixture</button>
+        </form>
+      </div>
+
+      <div id="scheduleList" class="stack"></div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="tab-dashboard" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>League Dashboard &amp; Team Purses</h2>
+          <p class="muted">Client-side demo state saved in your browser's localStorage for GitHub Pages.</p>
+        </div>
+        <button id="resetDataBtn" class="btn btn-outline" type="button">Reset Demo Data</button>
+      </div>
+      <div id="teamsGrid" class="grid-2"></div>
+    </section>
+  </main>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="authModalTitle">Sign In</h3>
+        <button id="closeAuthBtn" class="icon-btn" type="button">&times;</button>
+      </div>
+      <p class="muted small">Demo GitHub Pages mode: login state is stored in your browser. Developer mode unlocks Add/Remove Player, Mark SOLD/UNSOLD, and Schedule edits.</p>
+      <form id="authForm" class="stack">
+        <label>Display Name
+          <input id="authName" type="text" required placeholder="e.g. Bhaiya Malik" />
+        </label>
+        <label>Role
+          <select id="authRole">
+            <option value="user">Standard User (View &amp; Bid)</option>
+            <option value="developer">Developer / Admin (Full Controls)</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-primary">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <footer class="footer">
+    <p>Al Malik Auction League &bull; Static HTML/CSS/JS Edition for GitHub Pages</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
