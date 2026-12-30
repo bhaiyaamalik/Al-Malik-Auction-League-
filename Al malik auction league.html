@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Apex Arena Pro — BhaiyaaMalik's 07 Studios</title>
+  <meta name="theme-color" content="#060A14" />
+  <style>
+    /* =========================================================================
+       1. CSS VARIABLES, THEMES, UI STYLES & TYPOGRAPHY
+       ========================================================================= */
+    :root {
+      --bg-1: #050914;
+      --bg-2: #0d162c;
+      --card-bg: rgba(13, 22, 44, 0.82);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #f59e0b;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --radius: 18px;
+      --glow: rgba(245, 158, 11, 0.28);
+      --shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.65);
+      --blur: 14px;
+      --base-font: 14px;
+    }
+
+    body[data-style="classic"] {
+      --radius: 8px;
+      --blur: 2px;
+      --shadow: 0 0 0 1px var(--border), 0 8px 20px rgba(0,0,0,0.45);
+    }
+    body[data-style="cyber"] {
+      --radius: 4px;
+      --blur: 12px;
+      --shadow: 0 0 18px -6px var(--glow), inset 0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    body[data-style="glass"] {
+      --blur: 18px;
+    }
+    body.compact .surface { padding: 11px; }
+    body.compact .grid { gap: 10px; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; font-size: var(--base-font); }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 0%, color-mix(in srgb, var(--primary) 18%, transparent) 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 5%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 45%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 14px; }
+    @media (min-width: 640px) { .container { padding: 0 22px; } }
+
+    /* Layout Helpers */
+    .grid { display: grid; gap: 16px; }
+    .g-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .g-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .g-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .g-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .g-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .g-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 960px) {
+      .g-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .g-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .g-12 { grid-template-columns: 2fr 1fr; }
+    }
+    .flex { display: flex; }
+    .flex-col { display: flex; flex-direction: column; }
+    .wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-1 { gap: 6px; }
+    .gap-2 { gap: 10px; }
+    .gap-3 { gap: 14px; }
+    .mt-1 { margin-top: 6px; }
+    .mt-2 { margin-top: 12px; }
+    .mt-3 { margin-top: 18px; }
+    .mb-1 { margin-bottom: 6px; }
+    .mb-2 { margin-bottom: 12px; }
+    .mb-3 { margin-bottom: 18px; }
+    .w-full { width: 100%; }
+    .text-center { text-align: center; }
+    .text-xs { font-size: 0.78rem; }
+    .text-sm { font-size: 0.9rem; }
+    .text-lg { font-size: 1.15rem; }
+    .text-xl { font-size: 1.38rem; }
+    .text-2xl { font-size: 1.75rem; }
+    .muted { color: var(--muted); }
+    .bold { font-weight: 700; }
+    .black { font-weight: 900; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hidden { display: none !important; }
+
+    /* Surfaces & Buttons */
+    .surface {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      box-shadow: var(--shadow);
+      padding: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .surface-tight { padding: 12px; }
+    .surface:hover { border-color: color-mix(in srgb, var(--primary) 42%, var(--border)); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: calc(var(--radius) * 0.65);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease, background 0.14s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-1px); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 72%, #ea580c));
+      color: #070b14;
+      border-color: transparent;
+      box-shadow: 0 8px 20px -6px var(--glow);
+    }
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 72%, #0d9488));
+      color: #03130f;
+      border-color: transparent;
+    }
+    .btn-danger { background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: calc(var(--radius) * 0.55);
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.34);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
+    .input:disabled, .select:disabled, .textarea:disabled { opacity: 0.6; cursor: not-allowed; }
+    .select option { background: #0f172a; color: #f8fafc; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid var(--border);
+    }
+    .badge-legend { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #09090b; border: none; }
+    .badge-epic { background: linear-gradient(135deg, #a855f7, #ec4899); color: #fff; border: none; }
+    .badge-rare { background: linear-gradient(135deg, #06b6d4, #3b82f6); color: #fff; border: none; }
+    .badge-rising { background: linear-gradient(135deg, #10b981, #22c55e); color: #052e16; border: none; }
+    .badge-lock { background: rgba(239,68,68,0.22); border-color: rgba(239,68,68,0.5); color: #fca5a5; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg-1) 90%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 62px;
+      padding: 6px 0;
+    }
+    .hamburger {
+      width: 40px; height: 40px; border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.08);
+      color: var(--text); font-size: 20px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+      transition: 0.15s;
+    }
+    .hamburger:hover { border-color: var(--primary); color: var(--primary); }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; min-width: 0; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 11px; overflow: hidden; flex-shrink: 0;
+      border: 2px solid var(--primary); background: #090f1f;
+    }
+    .brand-title { font-weight: 900; font-size: 1rem; letter-spacing: 0.03em; line-height: 1.1; }
+    .brand-sub { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* Slide-out Drawer Navigation */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(0,0,0,0.65); backdrop-filter: blur(4px);
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 70;
+      width: min(310px, 84vw);
+      background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      border-right: 1px solid var(--border);
+      box-shadow: 16px 0 40px rgba(0,0,0,0.6);
+      transform: translateX(-105%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; flex-direction: column;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-item {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--text); font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; text-align: left; transition: 0.14s;
+    }
+    .drawer-item:hover { background: rgba(255,255,255,0.08); }
+    .drawer-item.active {
+      background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 72%, #ea580c));
+      color: #070b14;
+    }
+    .drawer-item .ico { width: 22px; text-align: center; font-size: 16px; }
+    .drawer-sep { height: 1px; background: var(--border); margin: 8px 0; }
+
+    /* Hero Banner */
+    .hero {
+      position: relative; border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--border); min-height: 250px;
+      display: flex; align-items: center; box-shadow: var(--shadow);
+    }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay {
+      position: relative; z-index: 2; width: 100%; padding: 26px 20px;
+      background: linear-gradient(95deg, rgba(4,7,15,0.92) 0%, rgba(4,7,15,0.68) 55%, rgba(4,7,15,0.25) 100%);
+    }
+    @media (min-width: 640px) { .hero-overlay { padding: 38px 34px; } }
+    .hero-title { font-size: 1.9rem; font-weight: 900; line-height: 1.06; margin: 8px 0; color: #fff; }
+    @media (min-width: 640px) { .hero-title { font-size: 2.7rem; } }
+
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.25); } }
+
+    .ticker {
+      overflow: hidden; white-space: nowrap; padding: 8px 12px;
+      border-radius: calc(var(--radius) * 0.7);
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.32);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .ticker-track { display: inline-block; animation: marquee 30s linear infinite; font-size: 0.8rem; font-weight: 600; color: var(--primary); }
+    @keyframes marquee { 0% { transform: translateX(80%); } 100% { transform: translateX(-100%); } }
+
+    /* 3D Interactive Flipping Holographic Player Cards */
+    .card-3d-wrap { perspective: 1100px; height: 355px; cursor: pointer; }
+    .card-3d-inner {
+      position: relative; width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-3d-wrap.flipped .card-3d-inner { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: var(--radius); border: 1px solid var(--border);
+      background: var(--card-bg); overflow: hidden;
+      display: flex; flex-direction: column; box-shadow: var(--shadow);
+    }
+    .card-front::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(125deg, transparent 15%, rgba(255,255,255,0.16) 40%, rgba(245,158,11,0.18) 52%, rgba(16,185,129,0.15) 62%, transparent 82%);
+      transform: translateX(-120%); transition: transform 0.6s ease;
+    }
+    .card-3d-wrap:hover .card-front::after { transform: translateX(120%); }
+    .card-back { transform: rotateY(180deg); padding: 13px; justify-content: space-between; background: linear-gradient(155deg, var(--bg-2), var(--bg-1)); }
+    .card-art { position: relative; height: 215px; overflow: hidden; background: #070b14; }
+    .card-art img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Stat Box */
+    .stat-box { padding: 10px; border-radius: calc(var(--radius) * 0.6); background: rgba(0,0,0,0.28); border: 1px solid var(--border); text-align: center; }
+
+    /* Timing Meter */
+    .meter-bar { position: relative; height: 28px; border-radius: 999px; background: #0f172a; border: 1px solid var(--border); overflow: hidden; }
+    .meter-zone-green { position: absolute; top: 0; bottom: 0; left: 39%; width: 22%; background: rgba(16,185,129,0.85); }
+    .meter-zone-amber1 { position: absolute; top: 0; bottom: 0; left: 22%; width: 17%; background: rgba(245,158,11,0.65); }
+    .meter-zone-amber2 { position: absolute; top: 0; bottom: 0; left: 61%; width: 17%; background: rgba(245,158,11,0.65); }
+    .meter-cursor { position: absolute; top: 0; bottom: 0; width: 8px; border-radius: 99px; background: #fff; box-shadow: 0 0 12px #fff; left: 0%; }
+
+    /* Memory Game Grid */
+    .mem-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 400px; margin: 0 auto; }
+    .mem-card {
+      aspect-ratio: 1; border-radius: 14px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.08); font-size: 28px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.15s, background 0.2s;
+    }
+    .mem-card.revealed, .mem-card.matched { background: rgba(16,185,129,0.22); border-color: var(--accent); transform: scale(1.03); }
+
+    /* Modal & Toast */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(0,0,0,0.78); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-card { width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto; position: relative; }
+    .modal-close {
+      position: absolute; top: 12px; right: 12px;
+      width: 30px; height: 30px; border-radius: 9px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.1);
+      color: var(--text); font-weight: 900; cursor: pointer;
+    }
+    #toasts {
+      position: fixed; top: 14px; right: 14px; z-index: 120;
+      display: flex; flex-direction: column; gap: 8px; max-width: 310px; width: calc(100% - 28px); pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto; padding: 10px 14px; border-radius: 12px;
+      background: var(--bg-2); border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      font-size: 0.85rem; font-weight: 700; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      animation: slideIn 0.2s ease;
+    }
+    @keyframes slideIn { from { transform: translateX(30px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+    .gavel-pop { animation: gavelPop 0.45s cubic-bezier(0.22,1,0.36,1); }
+    @keyframes gavelPop { 0% { transform: scale(0.7); opacity: 0; } 70% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); } }
+
+    /* Footer */
+    footer {
+      margin-top: 38px;
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg-1) 92%, black);
+      padding: 24px 0 30px;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.35); border-radius: 99px; }
+  </style>
+</head>
+<body data-style="glass">
+
+  <div id="toasts"></div>
+
+  <!-- Top Header (with Hamburger Menu button, NO bottom nav) -->
+  <header>
+    <div class="container header-inner">
+      <div class="flex items-center gap-2" style="min-width:0;">
+        <button class="hamburger" aria-label="Open Menu" onclick="toggleDrawer(true)">☰</button>
+        <div class="brand" onclick="navigate('home')">
+          <div class="brand-logo" id="hdrLogo"></div>
+          <div style="min-width:0;">
+            <div class="brand-title truncate" id="hdrName">APEX ARENA PRO</div>
+            <div class="brand-sub truncate" id="hdrSub">BhaiyaaMalik's 07 Studios</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1" style="flex-shrink:0;">
+        <select id="langSel" class="select" style="width:auto; padding:6px 8px; font-size:0.75rem; font-weight:800;" onchange="setMyLang(this.value)">
+          <option value="en">EN</option>
+          <option value="hi">हिंदी</option>
+          <option value="mr">मराठी</option>
+        </select>
+        <div id="hdrUser"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-out Drawer Sidebar -->
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+  <aside id="drawer" class="drawer" aria-label="Main Navigation"></aside>
+
+  <!-- Main Workspace -->
+  <main class="container" id="appRoot" style="padding-top:18px; min-height:calc(100vh - 200px);"></main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container text-center">
+      <div class="bold text-sm" style="color:var(--primary);" id="ftrStudio">Developed by BhaiyaaMalik's 07 Studios</div>
+      <div class="text-xs muted mt-1" id="ftrLead">Lead Developer: A.Malik Bagwan</div>
+      <div class="flex wrap justify-center gap-2 mt-2">
+        <button class="btn btn-sm" onclick="navigate('home')">Home</button>
+        <button class="btn btn-sm" onclick="navigate('players')">Players</button>
+        <button class="btn btn-sm" onclick="navigate('games')">10 Games</button>
+        <button class="btn btn-sm" onclick="navigate('settings')">Settings</button>
+        <button class="btn btn-sm" onclick="navigate('about')">About</button>
+      </div>
+      <div class="text-xs muted mt-2">© 2026 BhaiyaaMalik's 07 Studios • Standalone Offline Edition (Isolated User Prefs + Global DB)</div>
+    </div>
+  </footer>
+
+  <!-- Auth / Registration Modal -->
+  <div id="authModal" class="modal-bg hidden" onclick="if(event.target===this) closeModal('authModal')">
+    <div class="surface modal-card">
+      <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+      <div id="authModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Edit Player Modal -->
+  <div id="editPlayerModal" class="modal-bg hidden" onclick="if(event.target===this) closeModal('editPlayerModal')">
+    <div class="surface modal-card">
+      <button class="modal-close" onclick="closeModal('editPlayerModal')">✕</button>
+      <div id="editPlayerBody"></div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for backup import -->
+  <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" onchange="importGlobalJSON(event)" />
+
+  <script>
+    /* =========================================================================
+       1. INLINE SVG ARTWORK FACTORY (100% Offline, Zero Broken Images)
+       ========================================================================= */
+    function svgUri(svg) {
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+    }
+
+    const LOGOS = [
+      svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#070b14"/><path d="M50 10 L86 24 V52 C86 73 69 86 50 92 C31 86 14 73 14 52 V24 Z" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="5"/><text x="50" y="61" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="#fbbf24">07</text></svg>`),
+      svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#061614"/><circle cx="50" cy="50" r="36" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="6"/><polygon points="50,24 58,42 78,43 62,56 67,76 50,65 33,76 38,56 22,43 42,42" fill="#34d399"/></svg>`)
+    ];
+
+    const HERO_DEFAULT = svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420"><defs><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#040814"/><stop offset="55%" stop-color="#0c1d3a"/><stop offset="100%" stop-color="#062018"/></linearGradient><radialGradient id="g1" cx="20%" cy="10%" r="48%"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient><radialGradient id="g2" cx="85%" cy="15%" r="45%"><stop offset="0%" stop-color="#10b981" stop-opacity="0.42"/><stop offset="100%" stop-color="#10b981" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="420" fill="url(#s)"/><rect width="1200" height="420" fill="url(#g1)"/><rect width="1200" height="420" fill="url(#g2)"/><path d="M0 300 Q600 185 1200 300 L1200 420 L0 420 Z" fill="#091326"/><path d="M0 345 Q600 260 1200 345 L1200 420 L0 420 Z" fill="#064e3b" opacity="0.5"/><ellipse cx="600" cy="395" rx="460" ry="60" fill="none" stroke="#34d399" stroke-opacity="0.35" stroke-width="3"/><circle cx="960" cy="195" r="88" fill="#f59e0b" opacity="0.14"/><text x="960" y="220" text-anchor="middle" font-size="82">🏆</text></svg>`);
+
+    function makePlayerSVG(name, sport, c1, c2, num, emoji) {
+      const ini = (name || 'PL').split(' ').map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
+      return svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="#060913"/></linearGradient></defs><rect width="320" height="260" fill="url(#bg)"/><circle cx="160" cy="108" r="68" fill="${c2}" opacity="0.18"/><text x="18" y="64" font-family="Arial" font-weight="900" font-size="56" fill="#fff" opacity="0.14">${num}</text><circle cx="160" cy="98" r="40" fill="#0f172a" stroke="${c2}" stroke-width="4"/><text x="160" y="111" text-anchor="middle" font-family="Arial" font-weight="900" font-size="30" fill="#fff">${ini}</text><path d="M84 246 C88 178 118 148 160 148 C202 148 232 178 236 246 Z" fill="#0f172a" stroke="${c2}" stroke-width="3.5"/><path d="M134 152 L160 184 L186 152" fill="none" stroke="${c2}" stroke-width="5"/><rect x="114" y="206" width="92" height="26" rx="13" fill="${c2}"/><text x="160" y="224" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="#050814">${sport.toUpperCase()}</text><circle cx="272" cy="48" r="24" fill="rgba(0,0,0,0.65)" stroke="${c2}" stroke-width="2"/><text x="272" y="57" text-anchor="middle" font-size="24">${emoji}</text></svg>`);
+    }
+
+    function makeSponsorSVG(title, sub, color) {
+      return svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 110"><rect width="280" height="110" rx="16" fill="#0b1224" stroke="${color}" stroke-width="3"/><circle cx="52" cy="55" r="28" fill="${color}" fill-opacity="0.2" stroke="${color}" stroke-width="3"/><text x="52" y="64" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="${color}">${title[0]}</text><text x="96" y="52" font-family="Arial" font-weight="900" font-size="18" fill="#ffffff">${title}</text><text x="96" y="74" font-family="Arial" font-weight="700" font-size="11" fill="${color}">${sub}</text></svg>`);
+    }
+
+    const DEV_AVATAR = svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="220" height="220" rx="110" fill="#070b14" stroke="url(#dg)" stroke-width="8"/><text x="110" y="96" text-anchor="middle" font-family="Arial" font-weight="900" font-size="52" fill="#f59e0b">07</text><text x="110" y="136" text-anchor="middle" font-family="Arial" font-weight="900" font-size="22" fill="#ffffff">MALIK</text><text x="110" y="158" text-anchor="middle" font-family="Arial" font-weight="700" font-size="11" fill="#10b981">STUDIOS</text></svg>`);
+
+    /* =========================================================================
+       2. MULTI-LANGUAGE DICTIONARY & THEMES
+       ========================================================================= */
+    const I18N = {
+      en: {
+        home: 'Home', profile: 'Profile', players: 'Players', teams: 'Teams & Follow',
+        auction: 'Live Auction', games: 'Games Arcade (10)', schedule: 'Schedule & Scores',
+        prizes: 'Prizes & Sponsors', quotes: 'Quotes', about: 'About 07 Studios',
+        settings: 'Settings', dev: 'Developer Options', login: 'Login / Signup', logout: 'Logout',
+        hero_badge: 'LIVE LEAGUE • 2026 SEASON',
+        hero_desc: 'Multi-sport broadcast, 3D holographic player cards, isolated user preferences, live AI auction & 10 playable offline games.',
+        follow: 'Follow', following: 'Following', edit: 'Edit'
+      },
+      hi: {
+        home: 'होम', profile: 'प्रोफ़ाइल', players: 'खिलाड़ी कार्ड', teams: 'टीमें और फ़ॉलो',
+        auction: 'लाइव नीलामी', games: 'गेम्स आर्केड (10)', schedule: 'शेड्यूल और स्कोर',
+        prizes: 'इनाम व प्रायोजक', quotes: 'विचार', about: '07 Studios परिचय',
+        settings: 'सेटिंग्स', dev: 'डेवलपर ऑप्शंस', login: 'लॉगिन / साइनअप', logout: 'लॉगआउट',
+        hero_badge: 'लाइव लीग • 2026 सीजन',
+        hero_desc: 'मल्टी-स्पोर्ट ब्रॉडकास्ट, 3D प्लेयर कार्ड्स, हर यूज़र की अलग सेटिंग्स, लाइव AI नीलामी और 10 ऑफ़लाइन गेम्स।',
+        follow: 'फ़ॉलो', following: 'फ़ॉलोइंग', edit: 'एडिट'
+      },
+      mr: {
+        home: 'होम', profile: 'प्रोफाइल', players: 'खेळाडू कार्ड', teams: 'संघ आणि फॉलो',
+        auction: 'लाईव्ह लिलाव', games: 'गेम्स आर्केड (10)', schedule: 'वेळापत्रक व स्कोअर',
+        prizes: 'बक्षिसे व प्रायोजक', quotes: 'सुविचार', about: '07 Studios माहिती',
+        settings: 'सेटिंग्ज', dev: 'डेव्हलपर ऑप्शन्स', login: 'लॉगिन / साइनअप', logout: 'लॉगआउट',
+        hero_badge: 'लाईव्ह लीग • 2026 हंगाम',
+        hero_desc: 'मल्टी-स्पोर्ट ब्रॉडकास्ट, 3D प्लेयर कार्ड्स, प्रत्येक युझरची स्वतंत्र सेटिंग्ज, लाईव्ह AI लिलाव आणि 10 ऑफलाइन खेळ.',
+        follow: 'फॉलो', following: 'फॉलोइंग', edit: 'एडिट'
+      }
+    };
+
+    const THEMES = {
+      neon: { name: 'Cyber Neon', bg1: '#050914', bg2: '#0d162c', card: 'rgba(13,22,44,0.82)', text: '#f8fafc', muted: '#94a3b8', primary: '#f59e0b', accent: '#10b981' },
+      gold: { name: 'Royal Gold', bg1: '#0d0905', bg2: '#1f160a', card: 'rgba(30,21,10,0.85)', text: '#fffbeb', muted: '#d6b88d', primary: '#fbbf24', accent: '#f97316' },
+      emerald: { name: 'Stadium Emerald', bg1: '#04120c', bg2: '#0a241a', card: 'rgba(8,32,22,0.84)', text: '#ecfdf5', muted: '#6ee7b7', primary: '#10b981', accent: '#facc15' },
+      sunset: { name: 'Sunset Fire', bg1: '#14060b', bg2: '#2a0e18', card: 'rgba(38,12,24,0.84)', text: '#fff1f2', muted: '#fda4af', primary: '#f43f5e', accent: '#fb923c' },
+      ice: { name: 'Ice Glass', bg1: '#05111a', bg2: '#0c2335', card: 'rgba(12,35,53,0.78)', text: '#ecfeff', muted: '#7dd3fc', primary: '#38bdf8', accent: '#a855f7' },
+      dark: { name: 'Classic Dark', bg1: '#09090b', bg2: '#18181b', card: 'rgba(24,24,27,0.88)', text: '#fafafa', muted: '#a1a1aa', primary: '#eab308', accent: '#22c55e' }
+    };
+
+    /* =========================================================================
+       3. STORAGE KEYS: GLOBAL SHARED DB vs. PER-USER ISOLATED PREFS
+       ========================================================================= */
+    const GLOBAL_KEY = 'apex_global_v3';
+    const SESSION_KEY = 'apex_session_uid_v3';
+
+    function seedGlobal() {
+      return {
+        branding: {
+          platformName: 'APEX ARENA PRO',
+          studioName: "BhaiyaaMalik's 07 Studios",
+          leadDeveloper: 'A.Malik Bagwan',
+          logoUrl: LOGOS[0],
+          heroUrl: HERO_DEFAULT
+        },
+        about: {
+          role: 'Lead Developer & Founder',
+          bio: 'Building high-craft, offline-capable web applications, sports tech platforms, and AI experiences with mobile-first precision and passion.',
+          contact: 'github.com/BhaiyaaMalik • lead@bhaiyaamalik07.studio',
+          skills: ['HTML5', 'CSS3', 'JavaScript', 'Python', 'AI Tools', 'GitHub Pages']
+        },
+        users: [
+          {
+            id: 'dev_lead',
+            userId: 'dev_lead',
+            username: 'amalik07',
+            name: 'A.Malik Bagwan',
+            email: 'lead@bhaiyaamalik07.studio',
+            pass: '0707',
+            role: 'lead_dev',
+            team: '07 Studios HQ',
+            purse: 5000,
+            joined: '2026-01-01'
+          }
+        ],
+        teams: [
+          { id: 't1', name: 'Mumbai Titans', short: 'MTN', color: '#f59e0b', purse: 1800, followers: 142, owner: 'Franchise HQ' },
+          { id: 't2', name: 'Deccan Royals', short: 'DRY', color: '#10b981', purse: 1600, followers: 118, owner: 'Franchise HQ' },
+          { id: 't3', name: 'Jaipur Bulls', short: 'JAI', color: '#f43f5e', purse: 1500, followers: 97, owner: 'Franchise HQ' },
+          { id: 't4', name: 'Bengaluru Strikers', short: 'BLR', color: '#38bdf8', purse: 1700, followers: 131, owner: 'Franchise HQ' }
+        ],
+        players: [
+          { id: 'p1', name: 'Arjun Malhotra', sport: 'Cricket', role: 'All-Rounder', rarity: 'Legend', rating: 96, basePrice: 150, soldPrice: 0, status: 'AUCTION', team: 'Mumbai Titans', num: '07', age: 24, city: 'Mumbai', matches: 68, runs: 2410, wickets: 54, sr: 148.2, avg: 44.6, followers: 215, bio: 'Explosive finisher & swing bowler.', img: makePlayerSVG('Arjun Malhotra','Cricket','#1e3a8a','#f59e0b','07','🏏') },
+          { id: 'p2', name: 'Siddharth Rao', sport: 'Cricket', role: 'Fast Bowler', rarity: 'Epic', rating: 91, basePrice: 100, soldPrice: 165, status: 'SOLD', team: 'Mumbai Titans', num: '93', age: 25, city: 'Pune', matches: 52, runs: 310, wickets: 78, sr: 112.0, avg: 18.4, followers: 144, bio: 'Deadly yorker specialist in death overs.', img: makePlayerSVG('Siddharth Rao','Cricket','#312e81','#38bdf8','93','🏏') },
+          { id: 'p3', name: 'Pardeep Pawar', sport: 'Kabaddi', role: 'Lead Raider', rarity: 'Legend', rating: 94, basePrice: 110, soldPrice: 0, status: 'AVAILABLE', team: 'Jaipur Bulls', num: '09', age: 26, city: 'Jalna', matches: 84, runs: 612, wickets: 18, sr: 74.5, avg: 9.8, followers: 189, bio: 'Super 10 machine with lightning dubki.', img: makePlayerSVG('Pardeep Pawar','Kabaddi','#7c2d12','#f97316','09','🤼') },
+          { id: 'p4', name: 'Kabir Fernandez', sport: 'Football', role: 'Striker', rarity: 'Epic', rating: 92, basePrice: 120, soldPrice: 0, status: 'AVAILABLE', team: 'Bengaluru Strikers', num: '10', age: 23, city: 'Goa', matches: 49, runs: 34, wickets: 15, sr: 62.1, avg: 0.7, followers: 162, bio: 'Clinical finisher with rapid acceleration.', img: makePlayerSVG('Kabir Fernandez','Football','#065f46','#10b981','10','⚽') },
+          { id: 'p5', name: 'Nikhil Verma', sport: 'Cricket', role: 'Batter', rarity: 'Rare', rating: 88, basePrice: 80, soldPrice: 0, status: 'AVAILABLE', team: 'Deccan Royals', num: '18', age: 22, city: 'Indore', matches: 39, runs: 1320, wickets: 4, sr: 139.4, avg: 38.8, followers: 98, bio: 'Elegant cover drive specialist.', img: makePlayerSVG('Nikhil Verma','Cricket','#831843','#fb7185','18','🏏') },
+          { id: 'p6', name: 'Zaid Shaikh', sport: 'Cricket', role: 'Captain / WK', rarity: 'Epic', rating: 90, basePrice: 95, soldPrice: 0, status: 'AVAILABLE', team: 'Deccan Royals', num: '01', age: 27, city: 'Solapur', matches: 61, runs: 1890, wickets: 0, sr: 141.7, avg: 41.2, followers: 127, bio: 'Calm finisher and razor-sharp behind stumps.', img: makePlayerSVG('Zaid Shaikh','Cricket','#0f766e','#2dd4bf','01','🏏') }
+        ],
+        schedule: [
+          { id: 'm1', teamA: 'Mumbai Titans', teamB: 'Deccan Royals', date: '2026-12-30', time: '19:30 IST', venue: 'Apex Arena Stadium', score: 'MTN 184/5 vs DRY 172/8', status: 'COMPLETED' },
+          { id: 'm2', teamA: 'Jaipur Bulls', teamB: 'Bengaluru Strikers', date: '2026-12-31', time: '20:00 IST', venue: 'Deccan Dome', score: 'Upcoming', status: 'SCHEDULED' },
+          { id: 'm3', teamA: 'Mumbai Titans', teamB: 'Bengaluru Strikers', date: '2027-01-02', time: '19:00 IST', venue: 'Apex Arena Stadium', score: 'Upcoming', status: 'SCHEDULED' }
+        ],
+        prizes: [
+          { id: 'pr1', icon: '🏆', title: 'Champion Trophy', amount: '₹5,00,000', desc: 'League Season Winner' },
+          { id: 'pr2', icon: '🥈', title: 'Runner-Up', amount: '₹2,50,000', desc: 'Grand Finalist' },
+          { id: 'pr3', icon: '👑', title: 'Tournament MVP', amount: '₹1,00,000', desc: 'Best All-Round Performer' },
+          { id: 'pr4', icon: '🧡', title: 'Orange Cap', amount: '₹50,000', desc: 'Highest Run Scorer' }
+        ],
+        sponsors: [
+          { id: 'sp1', title: '07 STUDIOS', tier: 'Title Sponsor', color: '#f59e0b', img: makeSponsorSVG('07 STUDIOS','TITLE SPONSOR','#f59e0b') },
+          { id: 'sp2', title: 'APEX TECH', tier: 'Powered By', color: '#10b981', img: makeSponsorSVG('APEX TECH','POWERED BY','#10b981') },
+          { id: 'sp3', title: 'STAR STREAM', tier: 'Broadcast Partner', color: '#38bdf8', img: makeSponsorSVG('STAR STREAM','BROADCAST PARTNER','#38bdf8') },
+          { id: 'sp4', title: 'TITAN KITS', tier: 'Kit Partner', color: '#a855f7', img: makeSponsorSVG('TITAN KITS','OFFICIAL KIT','#a855f7') }
+        ],
+        quotes: [
+          { id: 'q1', author: 'A.Malik Bagwan', en: 'Small screens never stop big dreams. Code, create, conquer.', hi: 'छोटी स्क्रीन बड़े सपनों को कभी नहीं रोकती। कोड करो, बनाओ, जीतो।', mr: 'लहान स्क्रीन मोठ्या स्वप्नांना कधीच थांबवत नाही. कोड करा, तयार करा, जिंका.' },
+          { id: 'q2', author: 'Arena Legend', en: 'Champions train when nobody is watching.', hi: 'चैंपियन तब मेहनत करते हैं जब कोई देख नहीं रहा होता।', mr: 'खरे विजेते तेव्हा मेहनत करतात जेव्हा कोणीही पाहत नसते.' },
+          { id: 'q3', author: '07 Studios', en: 'Discipline beats talent when talent does not work hard.', hi: 'जब प्रतिभा मेहनत नहीं करती तो अनुशासन उसे हरा देता है।', mr: 'प्रतिभा मेहनत करत नसेल तर शिस्त तिला हरवते.' }
+        ],
+        customPages: [
+          { id: 'cp_news', title: 'League Bulletin', icon: '📰', visible: true, content: 'Welcome to Season 2026! Developers can add or remove custom pages like this directly from Developer Options.' }
+        ],
+        auction: { playerId: 'p1', currentBid: 150, highestBidder: 'Waiting', highestUserId: '', timer: 20, running: false, lastBanner: '' },
+        bidLog: [{ text: 'Siddharth Rao SOLD to Mumbai Titans for ₹1.65 Cr', time: 'Season Log' }]
+      };
+    }
+
+    function defaultUserPrefs() {
+      return {
+        themeId: 'neon',
+        uiStyle: 'glass',
+        primary: '#f59e0b',
+        accent: '#10b981',
+        radius: 18,
+        compact: false,
+        fontSize: 14,
+        lang: 'en',
+        sfxOn: true,
+        voiceOn: true,
+        followedPlayers: [],
+        followedTeams: [],
+        coins: 200,
+        highScores: {
+          cricketWins: 0,
+          bidWarWins: 0,
+          timingBest: 0,
+          penaltyBest: 0,
+          quizBest: 0,
+          reactionBest: 0,
+          memoryBest: 0,
+          coinStreak: 0,
+          rpsWins: 0,
+          guessBest: 0
+        },
+        activity: ['Joined Apex Arena Pro!']
+      };
+    }
+
+    function loadGlobal() {
+      try {
+        const raw = localStorage.getItem(GLOBAL_KEY);
+        if (!raw) { const g = seedGlobal(); localStorage.setItem(GLOBAL_KEY, JSON.stringify(g)); return g; }
+        return JSON.parse(raw);
+      } catch { return seedGlobal(); }
+    }
+    function saveGlobal() {
+      try { localStorage.setItem(GLOBAL_KEY, JSON.stringify(G)); } catch {}
+    }
+
+    function getSessionId() { return localStorage.getItem(SESSION_KEY) || ''; }
+    function setSessionId(id) {
+      if (id) localStorage.setItem(SESSION_KEY, id);
+      else localStorage.removeItem(SESSION_KEY);
+    }
+
+    function getPrefsKey(uid) { return 'userPrefs_' + (uid || 'guest'); }
+    function loadUserPrefs(uid) {
+      try {
+        const raw = localStorage.getItem(getPrefsKey(uid));
+        if (!raw) return defaultUserPrefs();
+        return Object.assign(defaultUserPrefs(), JSON.parse(raw), {
+          highScores: Object.assign(defaultUserPrefs().highScores, (JSON.parse(raw).highScores || {}))
+        });
+      } catch { return defaultUserPrefs(); }
+    }
+    function saveUserPrefs() {
+      try { localStorage.setItem(getPrefsKey(getSessionId()), JSON.stringify(P)); } catch {}
+    }
+
+    let G = loadGlobal();
+    let P = loadUserPrefs(getSessionId());
+    let tab = 'home';
+    let gameSub = 'hub';
+    let cardFilterSport = 'ALL';
+    let cardSearch = '';
+    let flippedIds = new Set();
+    let quoteIdx = 0;
+
+    function getUser() { return G.users.find(u => u.id === getSessionId()) || null; }
+    function isLeadDev(u = getUser()) { return u && u.role === 'lead_dev'; }
+    function isAnyDev(u = getUser()) { return u && (u.role === 'lead_dev' || u.role === 'dev_team'); }
+    function t(k) { const l = P.lang || 'en'; return (I18N[l] && I18N[l][k]) || I18N.en[k] || k; }
+    function fmtMoney(l) { return l >= 100 ? `₹${(l/100).toFixed(2)} Cr` : `₹${l} L`; }
+    function logActivity(msg) {
+      P.activity.unshift(`${new Date().toLocaleTimeString()} — ${msg}`);
+      if (P.activity.length > 12) P.activity.pop();
+      saveUserPrefs();
+    }
+
+    /* =========================================================================
+       4. AUDIO, VOICE, TOASTS, MODALS & THEME
+       ========================================================================= */
+    let actx = null;
+    function beep(freq = 520, dur = 0.08, type = 'triangle', vol = 0.05) {
+      if (!P.sfxOn) return;
+      try {
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = type; o.frequency.value = freq; g.gain.value = vol;
+        o.connect(g); g.connect(actx.destination); o.start();
+        g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur);
+        o.stop(actx.currentTime + dur);
+      } catch {}
+    }
+    function speak(msg) {
+      if (!P.voiceOn || !('speechSynthesis' in window)) return;
+      try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(msg); u.rate = 1.05; window.speechSynthesis.speak(u); } catch {}
+    }
+    function toast(msg, color = '') {
+      const d = document.createElement('div');
+      d.className = 'toast';
+      if (color) d.style.borderLeftColor = color;
+      d.textContent = msg;
+      document.getElementById('toasts').appendChild(d);
+      setTimeout(() => { d.style.opacity = '0'; setTimeout(() => d.remove(), 220); }, 2800);
+    }
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function toggleDrawer(open) {
+      document.getElementById('drawer').classList.toggle('open', open);
+      document.getElementById('drawerBackdrop').classList.toggle('open', open);
+    }
+
+    function applyTheme() {
+      const th = THEMES[P.themeId] || THEMES.neon;
+      const r = document.documentElement.style;
+      r.setProperty('--bg-1', th.bg1);
+      r.setProperty('--bg-2', th.bg2);
+      r.setProperty('--card-bg', th.card);
+      r.setProperty('--text', th.text);
+      r.setProperty('--muted', th.muted);
+      r.setProperty('--primary', P.primary || th.primary);
+      r.setProperty('--accent', P.accent || th.accent);
+      r.setProperty('--radius', (P.radius || 18) + 'px');
+      r.setProperty('--glow', (P.primary || th.primary) + '44');
+      r.setProperty('--base-font', (P.fontSize || 14) + 'px');
+      document.body.setAttribute('data-style', P.uiStyle || 'glass');
+      document.body.classList.toggle('compact', !!P.compact);
+      document.title = G.branding.platformName + ' — ' + G.branding.studioName;
+    }
+
+    function setMyLang(l) {
+      P.lang = l; saveUserPrefs(); render();
+      toast(l === 'hi' ? 'आपकी निजी भाषा: हिंदी' : l === 'mr' ? 'तुमची वैयक्तिक भाषा: मराठी' : 'Personal language set to English', 'var(--accent)');
+    }
+
+    /* =========================================================================
+       5. NAVIGATION & DRAWER
+       ========================================================================= */
+    function navigate(next) {
+      if (next === 'dev' && !isAnyDev()) {
+        toast('Developer login required (User ID, Email & Password).', '#ef4444');
+        openAuth('login', 'dev');
+        return;
+      }
+      tab = next;
+      stopTiming();
+      toggleDrawer(false);
+      beep(460, 0.04);
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderChrome() {
+      applyTheme();
+      const b = G.branding;
+      document.getElementById('hdrLogo').innerHTML = `<img src="${b.logoUrl}" alt="logo" style="width:100%;height:100%;object-fit:cover;" />`;
+      document.getElementById('hdrName').textContent = b.platformName;
+      document.getElementById('hdrSub').textContent = b.studioName;
+      document.getElementById('langSel').value = P.lang || 'en';
+      document.getElementById('ftrStudio').textContent = 'Developed by ' + b.studioName;
+      document.getElementById('ftrLead').textContent = 'Lead Developer: ' + b.leadDeveloper;
+
+      const u = getUser();
+      document.getElementById('hdrUser').innerHTML = u
+        ? `<button class="btn btn-sm" style="border-color:var(--primary);" onclick="navigate('profile')">
+             <span>${roleIcon(u.role)}</span>
+             <span class="truncate" style="max-width:80px;">${u.name.split(' ')[0]}</span>
+           </button>`
+        : `<button class="btn btn-primary btn-sm" onclick="openAuth('login','fan')">${t('login')}</button>`;
+
+      const customItems = G.customPages.filter(cp => cp.visible).map(cp =>
+        `<button class="drawer-item ${tab==='custom_'+cp.id?'active':''}" onclick="navigate('custom_${cp.id}')"><span class="ico">${cp.icon}</span><span class="truncate">${cp.title}</span></button>`
+      ).join('');
+
+      document.getElementById('drawer').innerHTML = `
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-2">
+            <img src="${b.logoUrl}" style="width:32px;height:32px;border-radius:8px;border:1px solid var(--primary);" />
+            <div>
+              <div class="bold text-sm truncate" style="max-width:170px;">${b.platformName}</div>
+              <div class="text-xs muted">${u ? roleLabel(u.role) : 'Guest Viewer'}</div>
+            </div>
+          </div>
+          <button class="btn btn-sm" onclick="toggleDrawer(false)">✕</button>
+        </div>
+        <div class="drawer-sep"></div>
+        <button class="drawer-item ${tab==='home'?'active':''}" onclick="navigate('home')"><span class="ico">🏠</span>${t('home')}</button>
+        <button class="drawer-item ${tab==='profile'?'active':''}" onclick="navigate('profile')"><span class="ico">👤</span>${t('profile')}</button>
+        <button class="drawer-item ${tab==='players'?'active':''}" onclick="navigate('players')"><span class="ico">🃏</span>${t('players')}</button>
+        <button class="drawer-item ${tab==='teams'?'active':''}" onclick="navigate('teams')"><span class="ico">🛡️</span>${t('teams')}</button>
+        <button class="drawer-item ${tab==='auction'?'active':''}" onclick="navigate('auction')"><span class="ico">🔨</span>${t('auction')}</button>
+        <button class="drawer-item ${tab==='games'?'active':''}" onclick="navigate('games')"><span class="ico">🎮</span>${t('games')}</button>
+        <button class="drawer-item ${tab==='schedule'?'active':''}" onclick="navigate('schedule')"><span class="ico">📅</span>${t('schedule')}</button>
+        <button class="drawer-item ${tab==='prizes'?'active':''}" onclick="navigate('prizes')"><span class="ico">🏆</span>${t('prizes')}</button>
+        <button class="drawer-item ${tab==='quotes'?'active':''}" onclick="navigate('quotes')"><span class="ico">💡</span>${t('quotes')}</button>
+        <button class="drawer-item ${tab==='about'?'active':''}" onclick="navigate('about')"><span class="ico">👨‍💻</span>${t('about')}</button>
+        ${customItems ? `<div class="drawer-sep"></div><div class="text-xs muted bold" style="padding:0 12px 4px;">CUSTOM PAGES</div>${customItems}` : ''}
+        <div class="drawer-sep"></div>
+        <button class="drawer-item ${tab==='settings'?'active':''}" onclick="navigate('settings')"><span class="ico">⚙️</span>${t('settings')}</button>
+        ${isAnyDev() ? `<button class="drawer-item ${tab==='dev'?'active':''}" onclick="navigate('dev')" style="color:var(--primary);"><span class="ico">🛠️</span>${t('dev')}</button>` : ''}
+        <div style="margin-top:auto; padding-top:12px;">
+          ${u
+            ? `<button class="btn btn-danger w-full btn-sm" onclick="doLogout()">🚪 ${t('logout')}</button>`
+            : `<button class="btn btn-primary w-full btn-sm" onclick="toggleDrawer(false); openAuth('login','fan')">🔐 ${t('login')}</button>`
+          }
+        </div>
+      `;
+    }
+
+    function roleIcon(r) {
+      if (r === 'lead_dev') return '👑';
+      if (r === 'dev_team') return '🛠️';
+      if (r === 'owner') return '🏢';
+      if (r === 'player') return '🏏';
+      return '⭐';
+    }
+    function roleLabel(r) {
+      if (r === 'lead_dev') return 'Lead Developer';
+      if (r === 'dev_team') return 'Dev Team';
+      if (r === 'owner') return 'Team Owner';
+      if (r === 'player') return 'Player';
+      return 'Fan';
+    }
+
+    function render() {
+      renderChrome();
+      const el = document.getElementById('appRoot');
+      if (tab === 'home') el.innerHTML = viewHome();
+      else if (tab === 'profile') el.innerHTML = viewProfile();
+      else if (tab === 'players') el.innerHTML = viewPlayers();
+      else if (tab === 'teams') el.innerHTML = viewTeams();
+      else if (tab === 'auction') el.innerHTML = viewAuction();
+      else if (tab === 'games') { el.innerHTML = viewGames(); if (gameSub === 'timing') startTiming(); }
+      else if (tab === 'schedule') el.innerHTML = viewSchedule();
+      else if (tab === 'prizes') el.innerHTML = viewPrizes();
+      else if (tab === 'quotes') el.innerHTML = viewQuotes();
+      else if (tab === 'about') el.innerHTML = viewAbout();
+      else if (tab === 'settings') el.innerHTML = viewSettings();
+      else if (tab === 'dev') el.innerHTML = viewDev();
+      else if (tab.startsWith('custom_')) el.innerHTML = viewCustomPage(tab.replace('custom_', ''));
+    }
+
+    /* =========================================================================
+       6. VIEW: HOME
+       ========================================================================= */
+    function viewHome() {
+      const u = getUser();
+      const q = G.quotes[quoteIdx % G.quotes.length];
+      return `
+        <section class="hero mb-3">
+          <img src="${G.branding.heroUrl}" alt="Stadium" />
+          <div class="hero-overlay">
+            <div class="badge" style="background:rgba(239,68,68,0.22);border-color:rgba(239,68,68,0.5);color:#fca5a5;">
+              <span class="live-dot"></span> ${t('hero_badge')}
+            </div>
+            <h1 class="hero-title">${G.branding.platformName}</h1>
+            <p class="text-sm" style="max-width:560px;color:#e2e8f0;">${t('hero_desc')}</p>
+            <div class="flex wrap gap-2 mt-3">
+              <button class="btn btn-accent" onclick="navigate('games')">🎮 Play 10 Games</button>
+              <button class="btn btn-primary" onclick="navigate('auction')">🔨 ${t('auction')}</button>
+              <button class="btn" onclick="navigate('players')">🃏 3D Cards</button>
+              ${!u ? `<button class="btn" onclick="openAuth('login','fan')">🔐 ${t('login')}</button>` : ''}
+            </div>
+          </div>
+        </section>
+
+        <div class="ticker mb-3">
+          <span class="badge" style="background:#dc2626;color:#fff;border:none;">LIVE</span>
+          <div style="overflow:hidden;flex:1;">
+            <span class="ticker-track">🏏 ${G.players.length} Global Players  •  🛡️ ${G.teams.length} Teams  •  🎮 10 Offline Games  •  🔒 Per-User Isolated Themes & Settings  •  Built by ${G.branding.studioName}</span>
+          </div>
+        </div>
+
+        <div class="grid g-4 mb-3">
+          <div class="surface stat-box"><div class="text-xs muted">Account Status</div><div class="text-lg black mt-1" style="color:var(--primary);">${u ? roleLabel(u.role) : 'Guest'}</div></div>
+          <div class="surface stat-box"><div class="text-xs muted">My Coins</div><div class="text-xl black mt-1" style="color:var(--accent);">🪙 ${P.coins}</div></div>
+          <div class="surface stat-box"><div class="text-xs muted">Following</div><div class="text-xl black mt-1">${P.followedPlayers.length + P.followedTeams.length}</div></div>
+          <div class="surface stat-box"><div class="text-xs muted">Global Players</div><div class="text-xl black mt-1">${G.players.length}</div></div>
+        </div>
+
+        <div class="grid g-12">
+          <div class="surface">
+            <div class="flex items-center justify-between mb-2">
+              <div class="bold text-lg">📅 Upcoming & Recent Matches</div>
+              <button class="btn btn-sm" onclick="navigate('schedule')">View All →</button>
+            </div>
+            <div class="flex-col gap-2">
+              ${G.schedule.slice(0, 3).map(m => `
+                <div class="stat-box" style="text-align:left;">
+                  <div class="flex items-center justify-between">
+                    <span class="bold text-sm">${m.teamA} vs ${m.teamB}</span>
+                    <span class="badge">${m.status}</span>
+                  </div>
+                  <div class="text-xs muted mt-1">${m.date} • ${m.time} • ${m.venue}</div>
+                  <div class="text-xs bold mt-1" style="color:var(--accent);">${m.score}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="surface flex-col justify-between gap-2">
+            <div>
+              <div class="badge" style="color:var(--primary);margin-bottom:8px;">💡 Daily Motivation</div>
+              <div class="text-sm bold">"${q[P.lang] || q.en}"</div>
+              <div class="text-xs muted mt-1">— ${q.author}</div>
+            </div>
+            <div class="flex gap-2 mt-2">
+              <button class="btn btn-sm w-full" onclick="quoteIdx=(quoteIdx+1)%G.quotes.length; render();">Next Quote</button>
+              <button class="btn btn-sm w-full btn-primary" onclick="navigate('settings')">⚙️ My Theme</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       7. VIEW: PROFILE
+       ========================================================================= */
+    function viewProfile() {
+      const u = getUser();
+      if (!u) {
+        return `
+          <div class="surface text-center" style="padding:36px 20px;">
+            <div style="font-size:48px;">👤</div>
+            <h1 class="text-2xl black mt-2">Sign In to View Your Profile</h1>
+            <p class="text-sm muted mt-1">Each user gets isolated theme, language, colors, followed lists, coins, and game stats.</p>
+            <button class="btn btn-primary mt-3" onclick="openAuth('login','fan')">🔐 Login / Signup</button>
+          </div>
+        `;
+      }
+      const fPlayers = G.players.filter(p => P.followedPlayers.includes(p.id));
+      const fTeams = G.teams.filter(tm => P.followedTeams.includes(tm.id));
+      return `
+        <div class="grid g-12">
+          <div class="surface">
+            <div class="flex wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-3">
+                <div style="width:60px;height:60px;border-radius:16px;background:rgba(245,158,11,0.18);border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;font-size:28px;">${roleIcon(u.role)}</div>
+                <div>
+                  <h1 class="text-xl black">${u.name}</h1>
+                  <div class="text-xs muted">@${u.username} • ${u.email}</div>
+                  <span class="badge badge-legend mt-1">${roleLabel(u.role)}</span>
+                </div>
+              </div>
+              <button class="btn btn-danger btn-sm" onclick="doLogout()">🚪 ${t('logout')}</button>
+            </div>
+
+            <div class="grid g-4 mb-3">
+              <div class="stat-box"><div class="text-xs muted">Purse</div><div class="bold text-lg" style="color:var(--accent);">${fmtMoney(u.purse)}</div></div>
+              <div class="stat-box"><div class="text-xs muted">Arcade Coins</div><div class="bold text-lg" style="color:var(--primary);">🪙 ${P.coins}</div></div>
+              <div class="stat-box"><div class="text-xs muted">Cricket Wins</div><div class="bold text-lg">${P.highScores.cricketWins}</div></div>
+              <div class="stat-box"><div class="text-xs muted">Following</div><div class="bold text-lg">${fPlayers.length + fTeams.length}</div></div>
+            </div>
+
+            <div class="bold text-sm mb-1">⭐ Followed Players (${fPlayers.length})</div>
+            <div class="flex wrap gap-1 mb-3">
+              ${fPlayers.length ? fPlayers.map(p => `<span class="badge">${p.name}</span>`).join('') : '<span class="text-xs muted">Not following any players yet.</span>'}
+            </div>
+
+            <div class="bold text-sm mb-1">🛡️ Followed Teams (${fTeams.length})</div>
+            <div class="flex wrap gap-1">
+              ${fTeams.length ? fTeams.map(tm => `<span class="badge" style="color:${tm.color};">${tm.name}</span>`).join('') : '<span class="text-xs muted">Not following any teams yet.</span>'}
+            </div>
+          </div>
+
+          <div class="surface">
+            <div class="bold text-lg mb-2">📜 My Recent Activity</div>
+            <div class="flex-col gap-1" style="max-height:280px;overflow-y:auto;">
+              ${P.activity.map(a => `<div class="stat-box text-xs" style="text-align:left;">${a}</div>`).join('')}
+            </div>
+            <button class="btn btn-primary btn-sm w-full mt-3" onclick="navigate('settings')">⚙️ Customize My Theme & Colors</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       8. VIEW: 3D PLAYERS (with Follow/Unfollow + Edit + PNG Download)
+       ========================================================================= */
+    function viewPlayers() {
+      const u = getUser();
+      const canEdit = isAnyDev(u) || (u && u.role === 'player');
+      let list = G.players.filter(p => {
+        const ms = cardFilterSport === 'ALL' || p.sport === cardFilterSport;
+        const q = cardSearch.toLowerCase();
+        const mq = !q || p.name.toLowerCase().includes(q) || p.role.toLowerCase().includes(q);
+        return ms && mq;
+      });
+      return `
+        <div class="flex wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h1 class="text-2xl black">🃏 3D ${t('players')}</h1>
+            <div class="text-xs muted">Tap card to flip • Follow players (saved to your profile) • Download PNG</div>
+          </div>
+          <div class="flex wrap gap-1">
+            <input class="input" style="width:150px;" placeholder="Search..." value="${cardSearch}" oninput="cardSearch=this.value; render();" />
+            <select class="select" style="width:auto;" onchange="cardFilterSport=this.value; render();">
+              <option value="ALL">All Sports</option>
+              <option value="Cricket" ${cardFilterSport==='Cricket'?'selected':''}>Cricket</option>
+              <option value="Kabaddi" ${cardFilterSport==='Kabaddi'?'selected':''}>Kabaddi</option>
+              <option value="Football" ${cardFilterSport==='Football'?'selected':''}>Football</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid g-4">
+          ${list.map(p => {
+            const isFlip = flippedIds.has(p.id);
+            const isFol = P.followedPlayers.includes(p.id);
+            const rCls = p.rarity==='Legend'?'badge-legend':p.rarity==='Epic'?'badge-epic':p.rarity==='Rare'?'badge-rare':'badge-rising';
+            return `
+              <div class="card-3d-wrap ${isFlip?'flipped':''}" onclick="toggleFlip('${p.id}')">
+                <div class="card-3d-inner">
+                  <div class="card-face card-front">
+                    <div class="card-art">
+                      <img src="${p.img}" alt="${p.name}" />
+                      <span class="badge ${rCls}" style="position:absolute;top:8px;left:8px;">${p.rarity}</span>
+                      <span class="badge" style="position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.72);color:var(--primary);">OVR ${p.rating}</span>
+                    </div>
+                    <div style="padding:11px;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+                      <div>
+                        <div class="bold text-sm truncate">${p.name}</div>
+                        <div class="text-xs muted">${p.sport} • ${p.role}</div>
+                      </div>
+                      <div class="flex items-center justify-between gap-1 mt-1" onclick="event.stopPropagation()">
+                        <span class="text-xs muted">❤️ ${p.followers || 0}</span>
+                        <button class="btn btn-sm ${isFol?'btn-accent':''}" onclick="toggleFollowPlayer('${p.id}')">${isFol ? '✓ '+t('following') : '+ '+t('follow')}</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-face card-back">
+                    <div>
+                      <div class="flex items-center justify-between mb-1">
+                        <div class="bold text-sm truncate">${p.name}</div>
+                        <span class="badge ${rCls}">${p.rating}</span>
+                      </div>
+                      <div class="text-xs muted mb-2">${p.team||'Free Agent'} • ${p.city||'India'}</div>
+                      <div class="grid" style="grid-template-columns:1fr 1fr;gap:6px;">
+                        <div class="stat-box" style="padding:6px;"><div class="text-xs muted">Matches</div><div class="bold text-sm">${p.matches||0}</div></div>
+                        <div class="stat-box" style="padding:6px;"><div class="text-xs muted">Runs/Pts</div><div class="bold text-sm" style="color:var(--primary);">${p.runs||0}</div></div>
+                        <div class="stat-box" style="padding:6px;"><div class="text-xs muted">Wkts/Ast</div><div class="bold text-sm" style="color:var(--accent);">${p.wickets||0}</div></div>
+                        <div class="stat-box" style="padding:6px;"><div class="text-xs muted">SR / Avg</div><div class="bold text-sm">${p.sr||0}</div></div>
+                      </div>
+                      <p class="text-xs muted mt-2">${p.bio||''}</p>
+                    </div>
+                    <div class="flex gap-1 mt-2" onclick="event.stopPropagation()">
+                      <button class="btn btn-sm btn-primary w-full" onclick="downloadPlayerCardPNG('${p.id}')">⬇ PNG</button>
+                      ${canEdit ? `<button class="btn btn-sm w-full" onclick="openEditPlayer('${p.id}')">✏️ ${t('edit')}</button>` : ''}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function toggleFlip(id) { if (flippedIds.has(id)) flippedIds.delete(id); else flippedIds.add(id); beep(580, 0.04); render(); }
+    function toggleFollowPlayer(id) {
+      const p = G.players.find(x => x.id === id); if (!p) return;
+      const idx = P.followedPlayers.indexOf(id);
+      if (idx >= 0) { P.followedPlayers.splice(idx, 1); p.followers = Math.max(0, (p.followers||1) - 1); logActivity(`Unfollowed player ${p.name}`); }
+      else { P.followedPlayers.push(id); p.followers = (p.followers||0) + 1; logActivity(`Followed player ${p.name}`); }
+      saveGlobal(); saveUserPrefs(); render();
+    }
+    function toggleFollowTeam(id) {
+      const tm = G.teams.find(x => x.id === id); if (!tm) return;
+      const idx = P.followedTeams.indexOf(id);
+      if (idx >= 0) { P.followedTeams.splice(idx, 1); tm.followers = Math.max(0, (tm.followers||1) - 1); logActivity(`Unfollowed team ${tm.name}`); }
+      else { P.followedTeams.push(id); tm.followers = (tm.followers||0) + 1; logActivity(`Followed team ${tm.name}`); }
+      saveGlobal(); saveUserPrefs(); render();
+    }
+
+    function downloadPlayerCardPNG(id) {
+      const p = G.players.find(x => x.id === id); if (!p) return;
+      const cv = document.createElement('canvas'); cv.width = 520; cv.height = 700;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#070b14'; ctx.fillRect(0, 0, 520, 700);
+      ctx.strokeStyle = P.primary; ctx.lineWidth = 10; ctx.strokeRect(16, 16, 488, 668);
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, 36, 36, 448, 320);
+        ctx.fillStyle = P.primary; ctx.font = '900 28px Arial'; ctx.fillText(`OVR ${p.rating}  •  ${p.rarity.toUpperCase()}`, 40, 405);
+        ctx.fillStyle = '#fff'; ctx.font = '900 38px Arial'; ctx.fillText(p.name, 40, 452);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '700 20px Arial'; ctx.fillText(`${p.sport} • ${p.role} • #${p.num}`, 40, 486);
+        ctx.fillStyle = P.accent; ctx.font = '900 22px Arial'; ctx.fillText(`Matches: ${p.matches||0}  Runs: ${p.runs||0}  Wkts: ${p.wickets||0}`, 40, 550);
+        ctx.fillStyle = '#f59e0b'; ctx.font = '700 15px Arial'; ctx.fillText(`${G.branding.platformName} • ${G.branding.studioName}`, 40, 650);
+        const a = document.createElement('a'); a.download = `${p.name.replace(/\s+/g,'_')}_Card.png`; a.href = cv.toDataURL('image/png'); a.click();
+        toast('Player Card PNG downloaded!', 'var(--accent)');
+      };
+      img.src = p.img;
+    }
+
+    function openEditPlayer(id) {
+      const p = G.players.find(x => x.id === id); if (!p) return;
+      document.getElementById('editPlayerBody').innerHTML = `
+        <h3 class="text-lg black mb-2">✏️ Edit Global Player</h3>
+        <form onsubmit="saveEditPlayer(event,'${p.id}')" class="grid" style="gap:10px;">
+          <div><label class="label">Name</label><input id="epName" class="input" value="${p.name}" required /></div>
+          <div class="grid g-2">
+            <div><label class="label">Sport</label><select id="epSport" class="select"><option ${p.sport==='Cricket'?'selected':''}>Cricket</option><option ${p.sport==='Kabaddi'?'selected':''}>Kabaddi</option><option ${p.sport==='Football'?'selected':''}>Football</option></select></div>
+            <div><label class="label">Role</label><input id="epRole" class="input" value="${p.role}" /></div>
+          </div>
+          <div class="grid g-3">
+            <div><label class="label">Rating</label><input id="epRating" type="number" class="input" value="${p.rating}" /></div>
+            <div><label class="label">Matches</label><input id="epMat" type="number" class="input" value="${p.matches||0}" /></div>
+            <div><label class="label">Runs/Pts</label><input id="epRuns" type="number" class="input" value="${p.runs||0}" /></div>
+          </div>
+          <div><label class="label">Bio</label><textarea id="epBio" class="textarea" rows="2">${p.bio||''}</textarea></div>
+          <button type="submit" class="btn btn-primary w-full">Save Globally</button>
+        </form>
+      `;
+      openModal('editPlayerModal');
+    }
+    function saveEditPlayer(e, id) {
+      e.preventDefault();
+      const p = G.players.find(x => x.id === id); if (!p) return;
+      p.name = document.getElementById('epName').value.trim();
+      p.sport = document.getElementById('epSport').value;
+      p.role = document.getElementById('epRole').value.trim();
+      p.rating = Number(document.getElementById('epRating').value) || p.rating;
+      p.matches = Number(document.getElementById('epMat').value) || 0;
+      p.runs = Number(document.getElementById('epRuns').value) || 0;
+      p.bio = document.getElementById('epBio').value.trim();
+      saveGlobal(); closeModal('editPlayerModal'); render();
+      toast('Player updated globally for everyone!', 'var(--accent)');
+    }
+
+    /* =========================================================================
+       9. VIEW: TEAMS & FOLLOW
+       ========================================================================= */
+    function viewTeams() {
+      return `
+        <h1 class="text-2xl black mb-2">🛡️ ${t('teams')}</h1>
+        <div class="grid g-2">
+          ${G.teams.map(tm => {
+            const isFol = P.followedTeams.includes(tm.id);
+            const squad = G.players.filter(p => p.team === tm.name).length;
+            return `
+              <div class="surface flex items-center justify-between gap-2" style="border-left:4px solid ${tm.color};">
+                <div>
+                  <div class="bold text-lg">${tm.name} <span class="badge" style="color:${tm.color};">${tm.short}</span></div>
+                  <div class="text-xs muted mt-1">Purse: ${fmtMoney(tm.purse)} • Squad: ${squad} • Followers: <strong>${tm.followers||0}</strong></div>
+                </div>
+                <button class="btn btn-sm ${isFol?'btn-accent':'btn-primary'}" onclick="toggleFollowTeam('${tm.id}')">${isFol ? '✓ '+t('following') : '+ '+t('follow')}</button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       10. VIEW: LIVE AUCTION
+       ========================================================================= */
+    function viewAuction() {
+      const p = G.players.find(x => x.id === G.auction.playerId) || G.players[0];
+      const u = getUser();
+      return `
+        <div class="flex wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h1 class="text-2xl black">🔨 ${t('auction')}</h1>
+            <div class="text-xs muted">Global auction synced across all users</div>
+          </div>
+          <div class="flex gap-1">
+            <button class="btn btn-sm ${P.voiceOn?'btn-accent':''}" onclick="P.voiceOn=!P.voiceOn; saveUserPrefs(); render();">${P.voiceOn?'🔊 Voice ON':'🔇 Voice OFF'}</button>
+          </div>
+        </div>
+        <div class="grid g-12">
+          <div class="surface">
+            ${G.auction.lastBanner ? `<div class="gavel-pop surface surface-tight mb-2 text-center bold" style="background:rgba(16,185,129,0.2);border-color:var(--accent);color:#6ee7b7;">${G.auction.lastBanner}</div>`:''}
+            <div class="grid g-2" style="align-items:center;">
+              <img src="${p.img}" alt="${p.name}" style="width:100%;border-radius:16px;border:2px solid var(--primary);" />
+              <div class="flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="badge badge-legend">${p.sport} • ${p.rarity}</span>
+                  <div class="stat-box" style="padding:4px 12px;"><div class="text-xs muted">TIMER</div><div class="text-lg black" id="aucT">${G.auction.timer}s</div></div>
+                </div>
+                <div class="text-2xl black">${p.name}</div>
+                <div class="grid g-3" style="gap:8px;">
+                  <div class="stat-box"><div class="text-xs muted">Base</div><div class="bold text-sm">${fmtMoney(p.basePrice)}</div></div>
+                  <div class="stat-box" style="border-color:var(--primary);"><div class="text-xs" style="color:var(--primary);">Current</div><div class="bold text-sm" style="color:var(--primary);">${fmtMoney(G.auction.currentBid)}</div></div>
+                  <div class="stat-box"><div class="text-xs muted">Leader</div><div class="bold text-xs truncate">${G.auction.highestBidder}</div></div>
+                </div>
+                <div class="text-xs muted">Your Purse: <strong style="color:var(--accent);">${u?fmtMoney(u.purse):'Login to bid'}</strong></div>
+                <div class="grid g-4" style="gap:6px;">
+                  <button class="btn btn-accent btn-sm" onclick="placeBid(10)">+₹10L</button>
+                  <button class="btn btn-accent btn-sm" onclick="placeBid(25)">+₹25L</button>
+                  <button class="btn btn-primary btn-sm" onclick="placeBid(50)">+₹50L</button>
+                  <button class="btn btn-primary btn-sm" onclick="placeBid(100)">+₹1Cr</button>
+                </div>
+                <div class="flex wrap gap-1">
+                  <button class="btn btn-sm" onclick="G.auction.running=!G.auction.running; saveGlobal(); render();">${G.auction.running?'⏸ Pause':'▶ Start'}</button>
+                  <button class="btn btn-sm btn-accent" onclick="hammerSell()">🔨 SOLD</button>
+                  <button class="btn btn-sm" onclick="nextLot()">⏭ Next Lot</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="surface">
+            <div class="bold text-lg mb-2">📜 Live Bid Feed</div>
+            <div class="flex-col gap-1" style="max-height:320px;overflow-y:auto;">
+              ${G.bidLog.map(b => `<div class="stat-box" style="text-align:left;"><div class="text-xs bold">${b.text}</div><div class="text-xs muted" style="font-size:10px;">${b.time}</div></div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function placeBid(inc) {
+      const u = getUser(); if (!u) { openAuth('login','owner'); return; }
+      const next = G.auction.currentBid + inc;
+      if (u.purse < next) { toast('Insufficient purse balance!', '#ef4444'); return; }
+      const p = G.players.find(x => x.id === G.auction.playerId);
+      G.auction.currentBid = next; G.auction.highestBidder = u.team || u.name; G.auction.highestUserId = u.id;
+      G.auction.timer = 15; G.auction.running = true; G.auction.lastBanner = '';
+      G.bidLog.unshift({ text: `${G.auction.highestBidder} bid ${fmtMoney(next)} on ${p.name}`, time: new Date().toLocaleTimeString() });
+      beep(700, 0.08); speak(`${G.auction.highestBidder} bids ${fmtMoney(next)}`);
+      saveGlobal(); render();
+    }
+    function hammerSell() {
+      const p = G.players.find(x => x.id === G.auction.playerId); if (!p) return;
+      if (G.auction.highestBidder === 'Waiting') { p.status = 'UNSOLD'; G.auction.lastBanner = `${p.name} UNSOLD.`; }
+      else {
+        p.status = 'SOLD'; p.soldPrice = G.auction.currentBid; p.team = G.auction.highestBidder;
+        const winner = G.users.find(x => x.id === G.auction.highestUserId);
+        if (winner) winner.purse = Math.max(0, winner.purse - p.soldPrice);
+        G.auction.lastBanner = `SOLD! ${p.name} → ${p.team} (${fmtMoney(p.soldPrice)})`;
+        G.bidLog.unshift({ text: `🔨 ${G.auction.lastBanner}`, time: new Date().toLocaleTimeString() });
+        speak(G.auction.lastBanner); beep(880, 0.2);
+      }
+      G.auction.running = false; saveGlobal(); render();
+    }
+    function nextLot() {
+      const avail = G.players.find(x => x.status === 'AVAILABLE' && x.id !== G.auction.playerId) || G.players[0];
+      G.auction.playerId = avail.id; G.auction.currentBid = avail.basePrice;
+      G.auction.highestBidder = 'Waiting'; G.auction.highestUserId = '';
+      G.auction.timer = 20; G.auction.running = false; G.auction.lastBanner = '';
+      saveGlobal(); render();
+    }
+
+    /* =========================================================================
+       11. VIEW: SCHEDULE & SCORES (Global, editable by Dev/Owner)
+       ========================================================================= */
+    function viewSchedule() {
+      const canEdit = isAnyDev() || (getUser() && getUser().role === 'owner');
+      return `
+        <h1 class="text-2xl black mb-2">📅 ${t('schedule')}</h1>
+        ${canEdit ? `
+          <div class="surface mb-3">
+            <div class="bold text-sm mb-2">+ Add Global Match Schedule / Score</div>
+            <form onsubmit="addGlobalMatch(event)" class="grid g-4" style="gap:8px;">
+              <input id="scA" class="input" placeholder="Team A" required />
+              <input id="scB" class="input" placeholder="Team B" required />
+              <input id="scScore" class="input" placeholder="Score / Upcoming" value="Upcoming" />
+              <button type="submit" class="btn btn-primary">Add Match</button>
+            </form>
+          </div>
+        ` : ''}
+        <div class="flex-col gap-2">
+          ${G.schedule.map(m => `
+            <div class="surface flex wrap items-center justify-between gap-2">
+              <div>
+                <div class="bold text-lg">${m.teamA} vs ${m.teamB}</div>
+                <div class="text-xs muted">${m.date} • ${m.time} • ${m.venue}</div>
+                <div class="bold text-sm mt-1" style="color:var(--accent);">${m.score}</div>
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="badge">${m.status}</span>
+                ${canEdit ? `<button class="btn btn-danger btn-sm" onclick="G.schedule=G.schedule.filter(x=>x.id!=='${m.id}'); saveGlobal(); render();">✕</button>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+    function addGlobalMatch(e) {
+      e.preventDefault();
+      G.schedule.unshift({
+        id: 'm_' + Date.now(),
+        teamA: document.getElementById('scA').value.trim(),
+        teamB: document.getElementById('scB').value.trim(),
+        date: new Date().toISOString().slice(0,10),
+        time: '19:30 IST', venue: 'Apex Arena Stadium',
+        score: document.getElementById('scScore').value.trim() || 'Upcoming',
+        status: 'LIVE / UPDATED'
+      });
+      saveGlobal(); render(); toast('Global match schedule updated!', 'var(--accent)');
+    }
+
+    /* =========================================================================
+       12. VIEW: 10 PLAYABLE GAMES ARCADE
+       ========================================================================= */
+    const GAME_LIST = [
+      { id: 'cricket', icon: '🏏', title: '1. Cricket Match Sim', desc: 'Pick teams, play ball-by-ball, download PNG scorecard' },
+      { id: 'bidwar', icon: '🔨', title: '2. Live Bidding War', desc: 'Win stars under budget against AI rival' },
+      { id: 'timing', icon: '⚡', title: '3. Super Over Timing', desc: 'Hit the moving meter inside the GREEN zone' },
+      { id: 'penalty', icon: '⚽', title: '4. Penalty Shootout', desc: 'Choose corner Left / Center / Right vs AI goalie' },
+      { id: 'quiz', icon: '🧠', title: '5. Cricket Trivia Quiz', desc: 'Test your sports IQ with instant rewards' },
+      { id: 'reaction', icon: '🚦', title: '6. Reaction Speed Test', desc: 'Tap when stadium floodlights turn GREEN' },
+      { id: 'memory', icon: '🃏', title: '7. Sports Memory Match', desc: 'Match all pairs of sports emoji cards' },
+      { id: 'coin', icon: '🪙', title: '8. Coin Toss Predictor', desc: 'Build a winning Heads/Tails streak' },
+      { id: 'rps', icon: '✊', title: '9. RPS Arena (Bo5)', desc: 'Rock Paper Scissors showdown vs AI' },
+      { id: 'guess', icon: '🔢', title: '10. Target Number Guess', desc: 'Higher/Lower rapid number challenge' }
+    ];
+
+    function viewGames() {
+      if (gameSub === 'hub') {
+        return `
+          <div class="flex wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h1 class="text-2xl black">🎮 Games Arcade (10 Games)</h1>
+              <div class="text-xs muted">All high scores & coins are saved privately to your account!</div>
+            </div>
+            <span class="badge" style="color:var(--primary);font-size:0.85rem;padding:6px 12px;">🪙 My Coins: ${P.coins}</span>
+          </div>
+          <div class="grid g-3">
+            ${GAME_LIST.map(g => `
+              <div class="surface flex-col justify-between gap-2" style="cursor:pointer;" onclick="stopTiming(); gameSub='${g.id}'; render();">
+                <div>
+                  <div style="font-size:32px;">${g.icon}</div>
+                  <div class="bold text-lg mt-1">${g.title}</div>
+                  <div class="text-xs muted mt-1">${g.desc}</div>
+                </div>
+                <button class="btn btn-primary btn-sm mt-2">Play Now →</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      const header = `<button class="btn btn-sm mb-3" onclick="stopTiming(); gameSub='hub'; render();">← Back to 10 Games Hub</button>`;
+      if (gameSub === 'cricket') return header + viewCricketSim();
+      if (gameSub === 'bidwar') return header + viewBidWar();
+      if (gameSub === 'timing') return header + viewTimingGame();
+      if (gameSub === 'penalty') return header + viewPenalty();
+      if (gameSub === 'quiz') return header + viewQuiz();
+      if (gameSub === 'reaction') return header + viewReaction();
+      if (gameSub === 'memory') return header + viewMemory();
+      if (gameSub === 'coin') return header + viewCoin();
+      if (gameSub === 'rps') return header + viewRPS();
+      if (gameSub === 'guess') return header + viewGuess();
+      return header;
+    }
+
+    function rewardCoins(n, msg) {
+      P.coins += n; saveUserPrefs();
+      if (msg) toast(`${msg} (+${n} 🪙)`, 'var(--accent)');
+    }
+
+    /* Game 1: Cricket Match Sim */
+    let match = null;
+    function viewCricketSim() {
+      if (!match) {
+        return `<div class="surface"><h2 class="text-xl black mb-2">🏏 Real-Time Cricket Match Simulator</h2>
+          <div class="grid g-3">
+            <div><label class="label">Your Team</label><select id="mTeamA" class="select">${G.teams.map(tm=>`<option>${tm.name}</option>`).join('')}</select></div>
+            <div><label class="label">Opponent</label><select id="mTeamB" class="select">${G.teams.slice().reverse().map(tm=>`<option>${tm.name}</option>`).join('')}</select></div>
+            <div><label class="label">Overs</label><select id="mOvers" class="select"><option value="2">2 Overs</option><option value="5">5 Overs</option></select></div>
+          </div>
+          <button class="btn btn-accent mt-3 w-full" onclick="startCricket()">🪙 Toss & Start Match</button></div>`;
+      }
+      const ov = `${Math.floor(match.balls/6)}.${match.balls%6}`;
+      return `<div class="grid g-12"><div class="surface">
+        <div class="flex items-center justify-between mb-2"><div class="bold text-lg">🏏 ${match.teamA} vs ${match.teamB}</div><span class="badge">Wins: ${P.highScores.cricketWins}</span></div>
+        <div class="grid g-3 mb-2" style="gap:8px;">
+          <div class="stat-box"><div class="text-xs muted">Score</div><div class="text-2xl black" style="color:var(--primary);">${match.runs}/${match.wkts}</div></div>
+          <div class="stat-box"><div class="text-xs muted">Overs</div><div class="text-2xl black">${ov}/${match.overs}</div></div>
+          <div class="stat-box"><div class="text-xs muted">Target</div><div class="text-2xl black" style="color:var(--accent);">${match.target}</div></div>
+        </div>
+        ${match.finished ? `
+          <div class="stat-box mb-2 bold" style="border-color:var(--accent);color:var(--accent);">${match.resultText}</div>
+          <div class="flex wrap gap-2">
+            <button class="btn btn-primary btn-sm" onclick="downloadMatchPNG()">⬇ PNG Scorecard</button>
+            <button class="btn btn-sm" onclick="downloadMatchJSON()">⬇ JSON</button>
+            <button class="btn btn-accent btn-sm" onclick="match=null; render();">↺ New Match</button>
+          </div>
+        ` : `
+          <div class="grid g-4" style="gap:8px;">
+            <button class="btn" onclick="playBall('defend')">🛡 Defend</button>
+            <button class="btn btn-accent" onclick="playBall('drive')">🏏 Drive</button>
+            <button class="btn btn-primary" onclick="playBall('pull')">💪 Pull</button>
+            <button class="btn btn-danger" onclick="playBall('loft')">🚀 Loft SIX</button>
+          </div>
+        `}
+      </div>
+      <div class="surface"><div class="bold text-sm mb-2">🎙 Commentary</div><div class="flex-col gap-1" style="max-height:240px;overflow-y:auto;">${match.comm.map(c=>`<div class="stat-box text-xs" style="text-align:left;">${c}</div>`).join('')}</div></div></div>`;
+    }
+    function startCricket() {
+      const a = document.getElementById('mTeamA').value, b = document.getElementById('mTeamB').value;
+      const overs = Number(document.getElementById('mOvers').value) || 2;
+      const target = overs === 2 ? Math.floor(18 + Math.random()*12) : Math.floor(42 + Math.random()*20);
+      match = { teamA: a, teamB: b, overs, runs: 0, wkts: 0, balls: 0, target, finished: false, resultText: '', comm: [`Need ${target} in ${overs} overs!`] };
+      render();
+    }
+    function playBall(shot) {
+      if (!match || match.finished) return;
+      match.balls++; const r = Math.random(); let gain = 0, out = false, msg = '';
+      if (shot==='defend'){ gain = r>0.4?1:0; msg = gain?'Safe single.':'Dot ball.'; }
+      else if (shot==='drive'){ if(r<0.12) out=true; else gain = r>0.72?4:r>0.35?2:1; msg = out?'Caught!':`${gain} run(s).`; }
+      else if (shot==='pull'){ if(r<0.2) out=true; else gain = r>0.68?6:r>0.38?4:2; msg = out?'Top edge OUT!':`${gain} run(s)!`; }
+      else { if(r<0.3) out=true; else gain = r>0.45?6:4; msg = out?'Bowled!':gain===6?'HUGE SIX!':'FOUR!'; }
+      if(out){ match.wkts++; beep(200,0.16,'sawtooth'); } else { match.runs+=gain; beep(gain>=4?780:520,0.09); }
+      match.comm.unshift(`${Math.floor((match.balls-1)/6)}.${((match.balls-1)%6)+1}: ${msg} (${match.runs}/${match.wkts})`);
+      if (match.runs >= match.target) { match.finished = true; match.resultText = `🏆 ${match.teamA} WON!`; P.highScores.cricketWins++; rewardCoins(50, 'Match Won!'); logActivity(`Won cricket match vs ${match.teamB}`); }
+      else if (match.balls >= match.overs*6 || match.wkts >= 5) { match.finished = true; match.resultText = `${match.teamB} WON by ${match.target-match.runs} runs.`; saveUserPrefs(); }
+      render();
+    }
+    function downloadMatchPNG() {
+      if (!match) return;
+      const cv = document.createElement('canvas'); cv.width = 600; cv.height = 380;
+      const ctx = cv.getContext('2d'); ctx.fillStyle = '#060a14'; ctx.fillRect(0,0,600,380);
+      ctx.strokeStyle = P.primary; ctx.lineWidth = 8; ctx.strokeRect(12,12,576,356);
+      ctx.fillStyle = P.primary; ctx.font = '900 24px Arial'; ctx.fillText(`${G.branding.platformName} SCORECARD`, 34, 54);
+      ctx.fillStyle = '#fff'; ctx.font = '900 28px Arial'; ctx.fillText(`${match.teamA} vs ${match.teamB}`, 34, 110);
+      ctx.fillStyle = P.accent; ctx.font = '900 42px Arial'; ctx.fillText(`${match.runs}/${match.wkts} (Target ${match.target})`, 34, 175);
+      ctx.fillStyle = '#fde047'; ctx.font = '900 24px Arial'; ctx.fillText(match.resultText, 34, 240);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '700 14px Arial'; ctx.fillText(`${G.branding.studioName} • ${G.branding.leadDeveloper}`, 34, 336);
+      const a = document.createElement('a'); a.download = 'Match_Scorecard.png'; a.href = cv.toDataURL('image/png'); a.click();
+    }
+    function downloadMatchJSON() {
+      if (!match) return;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(match,null,2)],{type:'application/json'})); a.download = 'match.json'; a.click();
+    }
+
+    /* Game 2: Live Bidding War */
+    let bw = { active: false, p: null, bid: 0, msg: 'Win a star player under ₹450L budget!' };
+    function viewBidWar() {
+      return `<div class="surface text-center"><h2 class="text-xl black">🔨 Bidding War Challenge</h2>
+        <div class="text-xs muted mb-2">Wins: ${P.highScores.bidWarWins}</div>
+        ${bw.active ? `<img src="${bw.p.img}" style="width:130px;height:110px;border-radius:12px;margin:0 auto 10px;object-fit:cover;border:2px solid var(--primary);"/>
+          <div class="bold text-lg">${bw.p.name}</div><div class="text-2xl black mt-1" style="color:var(--primary);">${fmtMoney(bw.bid)}</div>
+          <div class="flex justify-center gap-2 mt-3">
+            <button class="btn btn-accent" onclick="bwRaise(20)">+₹20L</button>
+            <button class="btn btn-primary" onclick="bwRaise(45)">+₹45L</button>
+            <button class="btn btn-danger" onclick="bw.active=false; bw.msg='Folded!'; render();">Fold</button>
+          </div>` : `<div class="stat-box mb-3">${bw.msg}</div><button class="btn btn-primary" onclick="bwStart()">Start Round</button>`}</div>`;
+    }
+    function bwStart(){ const p = G.players[Math.floor(Math.random()*G.players.length)]; bw = { active:true, p, bid: p.basePrice, msg:'' }; render(); }
+    function bwRaise(inc){
+      bw.bid += inc;
+      if (bw.bid > 450) { bw.active = false; bw.msg = 'Over budget! Round lost.'; render(); return; }
+      if (Math.random() > 0.55) { bw.active = false; P.highScores.bidWarWins++; rewardCoins(30, `Won ${bw.p.name}!`); bw.msg = `🏆 Won ${bw.p.name} for ${fmtMoney(bw.bid)}!`; }
+      else { bw.bid += 25; toast('AI pushed +₹25L!'); }
+      render();
+    }
+
+    /* Game 3: Super Over Timing Meter */
+    let tmR = { pos: 0, dir: 1, raf: null, on: false, score: 0, balls: 6, msg: 'Strike inside GREEN for SIX!' };
+    function viewTimingGame() {
+      return `<div class="surface"><div class="flex items-center justify-between mb-2"><h2 class="text-xl black">⚡ Super Over Timing Meter</h2><span class="badge">Best: ${P.highScores.timingBest}</span></div>
+        <div class="grid g-2 mb-2"><div class="stat-box"><div class="text-xs muted">Score</div><div class="text-2xl black" style="color:var(--primary);">${tmR.score}</div></div><div class="stat-box"><div class="text-xs muted">Balls Left</div><div class="text-2xl black">${tmR.balls}</div></div></div>
+        <div class="stat-box mb-2 text-xs">${tmR.msg}</div>
+        <div class="meter-bar mb-3"><div class="meter-zone-amber1"></div><div class="meter-zone-green"></div><div class="meter-zone-amber2"></div><div class="meter-cursor" id="tmCur"></div></div>
+        <div class="grid g-2"><button class="btn btn-primary" onclick="hitTiming()">🏏 STRIKE!</button><button class="btn" onclick="tmR.score=0;tmR.balls=6;tmR.msg='Ready!';render();">↺ Reset</button></div></div>`;
+    }
+    function startTiming(){
+      stopTiming(); tmR.on = true;
+      function loop(){ if(!tmR.on || tab!=='games' || gameSub!=='timing') return; tmR.pos += tmR.dir*2.2; if(tmR.pos>=97){tmR.pos=97;tmR.dir=-1;} if(tmR.pos<=0){tmR.pos=0;tmR.dir=1;} const el=document.getElementById('tmCur'); if(el) el.style.left=tmR.pos+'%'; tmR.raf=requestAnimationFrame(loop); }
+      tmR.raf = requestAnimationFrame(loop);
+    }
+    function stopTiming(){ tmR.on = false; if(tmR.raf) cancelAnimationFrame(tmR.raf); }
+    function hitTiming(){
+      if(tmR.balls<=0){ tmR.balls=6; tmR.score=0; render(); return; }
+      tmR.balls--;
+      if(tmR.pos>=39 && tmR.pos<=61){ tmR.score+=6; tmR.msg='🚀 SIX!'; rewardCoins(15); }
+      else if(tmR.pos>=22 && tmR.pos<=78){ tmR.score+=4; tmR.msg='🔥 FOUR!'; rewardCoins(8); }
+      else tmR.msg='💨 Dot ball!';
+      if(tmR.score > P.highScores.timingBest){ P.highScores.timingBest = tmR.score; saveUserPrefs(); }
+      render();
+    }
+
+    /* Game 4: Penalty Shootout */
+    let pen = { goals: 0, shots: 0, msg: 'Choose corner to shoot!' };
+    function viewPenalty() {
+      return `<div class="surface text-center"><h2 class="text-xl black">⚽ Penalty Shootout</h2>
+        <div class="text-xs muted mb-2">Best Goals: ${P.highScores.penaltyBest} • Current: ${pen.goals}/${pen.shots}</div>
+        <div class="stat-box mb-3" style="font-size:1.1rem;">${pen.msg}</div>
+        <div class="grid g-3">
+          <button class="btn btn-primary" onclick="shootPen('LEFT')">⬅ Left</button>
+          <button class="btn btn-accent" onclick="shootPen('CENTER')">⬆ Center</button>
+          <button class="btn btn-primary" onclick="shootPen('RIGHT')">➡ Right</button>
+        </div>
+        <button class="btn btn-sm mt-3" onclick="pen={goals:0,shots:0,msg:'New shootout ready!'};render();">↺ Reset</button></div>`;
+    }
+    function shootPen(dir){
+      const opts=['LEFT','CENTER','RIGHT'], gk=opts[Math.floor(Math.random()*3)];
+      pen.shots++;
+      if(dir!==gk){ pen.goals++; pen.msg=`🥅 GOAL! Goalie dived ${gk}!`; rewardCoins(10); if(pen.goals>P.highScores.penaltyBest){P.highScores.penaltyBest=pen.goals; saveUserPrefs();} beep(820,0.12); }
+      else { pen.msg=`🧤 SAVED! Goalie guessed ${gk}!`; beep(220,0.15,'sawtooth'); }
+      render();
+    }
+
+    /* Game 5: Cricket Trivia Quiz */
+    const QUIZ = [
+      { q: 'How many balls are in a standard cricket over?', a: ['4','6','8','10'], ok: 1 },
+      { q: 'Who is known as the "God of Cricket"?', a: ['Virat Kohli','MS Dhoni','Sachin Tendulkar','Rohit Sharma'], ok: 2 },
+      { q: 'How many players play on the field for one Kabaddi team?', a: ['5','7','9','11'], ok: 1 },
+      { q: 'What is the maximum runs scored off one legal ball without overthrows?', a: ['4','6','8','10'], ok: 1 }
+    ];
+    let qState = { i: 0, score: 0, msg: 'Pick the correct answer!' };
+    function viewQuiz() {
+      const q = QUIZ[qState.i % QUIZ.length];
+      return `<div class="surface"><div class="flex items-center justify-between mb-2"><h2 class="text-xl black">🧠 Cricket Trivia Quiz</h2><span class="badge">Best: ${P.highScores.quizBest}</span></div>
+        <div class="stat-box mb-3 bold text-sm">${q.q}</div>
+        <div class="grid g-2">${q.a.map((opt, idx) => `<button class="btn" onclick="ansQuiz(${idx})">${opt}</button>`).join('')}</div>
+        <div class="text-xs muted mt-2 text-center">${qState.msg} (Score: ${qState.score})</div></div>`;
+    }
+    function ansQuiz(idx){
+      const q = QUIZ[qState.i % QUIZ.length];
+      if(idx===q.ok){ qState.score++; qState.msg='✅ Correct!'; rewardCoins(15); if(qState.score>P.highScores.quizBest){P.highScores.quizBest=qState.score; saveUserPrefs();} }
+      else qState.msg=`❌ Wrong! Answer was ${q.a[q.ok]}.`;
+      qState.i++; render();
+    }
+
+    /* Game 6: Reaction Speed Test */
+    let rx = { state: 'idle', start: 0, msg: 'Tap START, wait for GREEN, then click immediately!', to: null };
+    function viewReaction() {
+      const bg = rx.state==='ready' ? '#10b981' : rx.state==='wait' ? '#ef4444' : 'rgba(255,255,255,0.08)';
+      return `<div class="surface text-center"><h2 class="text-xl black">🚦 Reaction Speed Test</h2>
+        <div class="text-xs muted mb-2">Best Reaction: ${P.highScores.reactionBest ? P.highScores.reactionBest+' ms' : 'N/A'}</div>
+        <div onclick="rxClick()" style="height:150px;border-radius:16px;background:${bg};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.3rem;cursor:pointer;border:2px solid var(--border);color:${rx.state==='ready'?'#03130f':'#fff'};">${rx.state==='idle'?'CLICK TO START':rx.state==='wait'?'WAIT FOR GREEN...':'TAP NOW!'}</div>
+        <div class="text-xs muted mt-2">${rx.msg}</div></div>`;
+    }
+    function rxClick(){
+      if(rx.state==='idle'){ rx.state='wait'; rx.msg='Get ready...'; render(); rx.to=setTimeout(()=>{ rx.state='ready'; rx.start=performance.now(); if(gameSub==='reaction') render(); }, 1200+Math.random()*2200); }
+      else if(rx.state==='wait'){ clearTimeout(rx.to); rx.state='idle'; rx.msg='Too early! Try again.'; render(); }
+      else if(rx.state==='ready'){ const ms=Math.round(performance.now()-rx.start); rx.state='idle'; rx.msg=`⚡ Your reaction: ${ms} ms!`; if(!P.highScores.reactionBest || ms<P.highScores.reactionBest){ P.highScores.reactionBest=ms; rewardCoins(20,'New Best Speed!'); } render(); }
+    }
+
+    /* Game 7: Memory Match */
+    let mem = null;
+    function initMem() {
+      const icons = ['🏏','⚽','🏆','🎯','🥊','⚡','🥇','🛡️'];
+      const deck = [...icons, ...icons].sort(() => Math.random()-0.5).map((ic,i) => ({ id:i, ic, open:false, done:false }));
+      mem = { deck, sel: [], moves: 0, matches: 0 };
+    }
+    function viewMemory() {
+      if (!mem) initMem();
+      return `<div class="surface text-center"><h2 class="text-xl black mb-1">🃏 Sports Memory Match</h2>
+        <div class="text-xs muted mb-3">Moves: ${mem.moves} • Matched: ${mem.matches}/8 • Best Moves: ${P.highScores.memoryBest||'—'}</div>
+        <div class="mem-grid">${mem.deck.map(c=>`<button class="mem-card ${c.open?'revealed':''} ${c.done?'matched':''}" onclick="flipMem(${c.id})">${c.open||c.done?c.ic:'❓'}</button>`).join('')}</div>
+        <button class="btn btn-sm mt-3" onclick="initMem(); render();">↺ Shuffle</button></div>`;
+    }
+    function flipMem(id){
+      const c = mem.deck[id]; if(c.open || c.done || mem.sel.length===2) return;
+      c.open = true; mem.sel.push(c); render();
+      if(mem.sel.length===2){
+        mem.moves++;
+        const [a,b] = mem.sel;
+        if(a.ic===b.ic){ a.done=b.done=true; mem.matches++; mem.sel=[]; if(mem.matches===8){ if(!P.highScores.memoryBest || mem.moves<P.highScores.memoryBest) P.highScores.memoryBest=mem.moves; rewardCoins(40,'Memory Cleared!'); } render(); }
+        else setTimeout(()=>{ a.open=b.open=false; mem.sel=[]; if(gameSub==='memory') render(); }, 600);
+      }
+    }
+
+    /* Game 8: Coin Toss Predictor */
+    let cn = { streak: 0, msg: 'Call Heads or Tails!' };
+    function viewCoin() {
+      return `<div class="surface text-center"><h2 class="text-xl black">🪙 Coin Toss Predictor</h2>
+        <div class="text-xs muted mb-2">Current Streak: ${cn.streak} • Best Streak: ${P.highScores.coinStreak}</div>
+        <div class="stat-box mb-3 text-lg bold">${cn.msg}</div>
+        <div class="flex justify-center gap-2"><button class="btn btn-primary" onclick="flipCoin('HEADS')">Heads</button><button class="btn btn-accent" onclick="flipCoin('TAILS')">Tails</button></div></div>`;
+    }
+    function flipCoin(call){
+      const res = Math.random()>0.5?'HEADS':'TAILS';
+      if(call===res){ cn.streak++; cn.msg=`✅ ${res}! Streak ${cn.streak}!`; rewardCoins(10); if(cn.streak>P.highScores.coinStreak){P.highScores.coinStreak=cn.streak; saveUserPrefs();} }
+      else { cn.streak=0; cn.msg=`❌ ${res}! Streak reset.`; }
+      render();
+    }
+
+    /* Game 9: RPS Arena */
+    let rps = { you: 0, ai: 0, msg: 'Best of 5 vs AI!' };
+    function viewRPS() {
+      return `<div class="surface text-center"><h2 class="text-xl black">✊ Rock Paper Scissors Arena</h2>
+        <div class="text-xs muted mb-2">You ${rps.you} — ${rps.ai} AI • Total Wins: ${P.highScores.rpsWins}</div>
+        <div class="stat-box mb-3">${rps.msg}</div>
+        <div class="flex justify-center gap-2">
+          <button class="btn" onclick="playRPS('✊')">✊ Rock</button>
+          <button class="btn" onclick="playRPS('✋')">✋ Paper</button>
+          <button class="btn" onclick="playRPS('✌️')">✌️ Scissors</button>
+        </div></div>`;
+    }
+    function playRPS(u){
+      const opts=['✊','✋','✌️'], a=opts[Math.floor(Math.random()*3)];
+      if(u===a) rps.msg=`Draw! Both picked ${u}`;
+      else if((u==='✊'&&a==='✌️')||(u==='✋'&&a==='✊')||(u==='✌️'&&a==='✋')){ rps.you++; rps.msg=`You win round! ${u} beats ${a}`; if(rps.you===3){ P.highScores.rpsWins++; rewardCoins(25,'RPS Victory!'); rps.you=0; rps.ai=0; } }
+      else { rps.ai++; rps.msg=`AI wins round! ${a} beats ${u}`; if(rps.ai===3){ rps.you=0; rps.ai=0; rps.msg='AI won Best-of-5! Try again.'; } }
+      render();
+    }
+
+    /* Game 10: Target Number Guess */
+    let gs = { target: Math.floor(Math.random()*50)+1, tries: 0, msg: 'Guess a number between 1 and 50!' };
+    function viewGuess() {
+      return `<div class="surface text-center"><h2 class="text-xl black">🔢 Target Number Guess</h2>
+        <div class="text-xs muted mb-2">Best Tries: ${P.highScores.guessBest||'—'} • Tries: ${gs.tries}</div>
+        <div class="stat-box mb-3">${gs.msg}</div>
+        <form onsubmit="doGuess(event)" class="flex justify-center gap-2" style="max-width:280px;margin:0 auto;">
+          <input id="gsIn" type="number" min="1" max="50" class="input" placeholder="1-50" required />
+          <button class="btn btn-primary" type="submit">Guess</button>
+        </form></div>`;
+    }
+    function doGuess(e){
+      e.preventDefault();
+      const v = Number(document.getElementById('gsIn').value); gs.tries++;
+      if(v===gs.target){ gs.msg=`🎯 Spot on (${v}) in ${gs.tries} tries!`; if(!P.highScores.guessBest || gs.tries<P.highScores.guessBest) P.highScores.guessBest=gs.tries; rewardCoins(20,'Guessed Right!'); gs.target=Math.floor(Math.random()*50)+1; gs.tries=0; }
+      else if(v<gs.target) gs.msg=`Higher than ${v}! ⬆`;
+      else gs.msg=`Lower than ${v}! ⬇`;
+      render();
+    }
+
+    /* =========================================================================
+       13. VIEWS: PRIZES, QUOTES, ABOUT, CUSTOM PAGES & PERSONAL SETTINGS
+       ========================================================================= */
+    function viewPrizes() {
+      return `<h1 class="text-2xl black mb-2">🏆 ${t('prizes')}</h1>
+        <div class="grid g-4 mb-3">${G.prizes.map(pr=>`<div class="surface text-center"><div style="font-size:36px;">${pr.icon}</div><div class="bold mt-1">${pr.title}</div><div class="text-lg black mt-1" style="color:var(--primary);">${pr.amount}</div><div class="text-xs muted">${pr.desc}</div></div>`).join('')}</div>
+        <h2 class="text-xl black mb-2">🤝 Official Sponsors</h2>
+        <div class="grid g-4">${G.sponsors.map(sp=>`<div class="surface surface-tight text-center"><img src="${sp.img}" style="width:100%;border-radius:12px;"/><span class="badge mt-2" style="color:${sp.color};">${sp.tier}</span></div>`).join('')}</div>`;
+    }
+
+    function viewQuotes() {
+      return `<h1 class="text-2xl black mb-2">💡 ${t('quotes')}</h1>
+        <div class="grid g-2">${G.quotes.map(q=>`<div class="surface"><div class="bold text-sm">"${q[P.lang]||q.en}"</div><div class="text-xs muted mt-2">— ${q.author}</div></div>`).join('')}</div>`;
+    }
+
+    function viewAbout() {
+      return `<div class="surface" style="border-color:var(--primary);">
+        <div class="grid g-12" style="align-items:center;">
+          <div>
+            <span class="badge badge-legend mb-2">OFFICIAL STUDIO</span>
+            <h1 class="text-2xl black">${G.branding.studioName}</h1>
+            <div class="bold text-sm mt-1" style="color:var(--accent);">Lead Developer: ${G.branding.leadDeveloper}</div>
+            <div class="text-xs muted">${G.about.role}</div>
+            <p class="text-sm mt-2">${G.about.bio}</p>
+            <div class="flex wrap gap-1 mt-3">${G.about.skills.map(s=>`<span class="badge">${s}</span>`).join('')}</div>
+            <div class="text-xs bold mt-3" style="color:var(--primary);">📫 ${G.about.contact}</div>
+          </div>
+          <div class="text-center"><img src="${DEV_AVATAR}" style="width:170px;height:170px;border-radius:999px;margin:0 auto;"/></div>
+        </div></div>`;
+    }
+
+    function viewCustomPage(id) {
+      const cp = G.customPages.find(x => x.id === id);
+      if (!cp) return `<div class="surface">Page not found.</div>`;
+      return `<div class="surface"><h1 class="text-2xl black mb-2">${cp.icon} ${cp.title}</h1><div class="text-sm" style="line-height:1.65;">${cp.content}</div></div>`;
+    }
+
+    function viewSettings() {
+      const u = getUser();
+      return `
+        <div class="surface mb-3" style="border-color:var(--accent);">
+          <h1 class="text-2xl black">⚙️ Personal ${t('settings')}</h1>
+          <div class="text-xs muted">These changes are saved privately under <strong>${u ? 'userPrefs_'+u.id : 'Guest Session'}</strong> and are visible ONLY to you!</div>
+        </div>
+        <div class="grid g-2">
+          <div class="surface flex-col gap-2">
+            <div class="bold text-lg">🎨 My Theme & Design Colors</div>
+            <div class="grid g-3" style="gap:6px;">
+              ${Object.entries(THEMES).map(([k,th])=>`<button class="btn btn-sm ${P.themeId===k?'btn-primary':''}" onclick="P.themeId='${k}'; P.primary='${th.primary}'; P.accent='${th.accent}'; saveUserPrefs(); render();">${th.name}</button>`).join('')}
+            </div>
+            <div class="grid g-2">
+              <div><label class="label">Primary Color</label><input type="color" class="input" style="height:38px;padding:2px;" value="${P.primary}" oninput="P.primary=this.value; saveUserPrefs(); applyTheme();" /></div>
+              <div><label class="label">Accent Color</label><input type="color" class="input" style="height:38px;padding:2px;" value="${P.accent}" oninput="P.accent=this.value; saveUserPrefs(); applyTheme();" /></div>
+            </div>
+            <div class="grid g-3" style="gap:6px;">
+              <button class="btn btn-sm ${P.uiStyle==='glass'?'btn-accent':''}" onclick="P.uiStyle='glass'; saveUserPrefs(); render();">Glass</button>
+              <button class="btn btn-sm ${P.uiStyle==='cyber'?'btn-accent':''}" onclick="P.uiStyle='cyber'; saveUserPrefs(); render();">Cyber</button>
+              <button class="btn btn-sm ${P.uiStyle==='classic'?'btn-accent':''}" onclick="P.uiStyle='classic'; saveUserPrefs(); render();">Classic</button>
+            </div>
+            <div><label class="label">Border Radius: ${P.radius}px</label><input type="range" min="2" max="28" value="${P.radius}" class="w-full" oninput="P.radius=Number(this.value); saveUserPrefs(); applyTheme();" /></div>
+          </div>
+
+          <div class="surface flex-col gap-2">
+            <div class="bold text-lg">🌐 Language, Text & Audio</div>
+            <div><label class="label">My Language</label>
+              <select class="select" onchange="setMyLang(this.value)">
+                <option value="en" ${P.lang==='en'?'selected':''}>English</option>
+                <option value="hi" ${P.lang==='hi'?'selected':''}>हिंदी (Hindi)</option>
+                <option value="mr" ${P.lang==='mr'?'selected':''}>मराठी (Marathi)</option>
+              </select>
+            </div>
+            <div><label class="label">Font Size: ${P.fontSize}px</label><input type="range" min="12" max="17" value="${P.fontSize}" class="w-full" oninput="P.fontSize=Number(this.value); saveUserPrefs(); applyTheme();" /></div>
+            <div class="flex gap-2 mt-1">
+              <button class="btn btn-sm w-full ${P.sfxOn?'btn-accent':''}" onclick="P.sfxOn=!P.sfxOn; saveUserPrefs(); render();">${P.sfxOn?'🔔 SFX ON':'🔕 SFX OFF'}</button>
+              <button class="btn btn-sm w-full ${P.voiceOn?'btn-primary':''}" onclick="P.voiceOn=!P.voiceOn; saveUserPrefs(); render();">${P.voiceOn?'🔊 Voice ON':'🔇 Voice OFF'}</button>
+            </div>
+            <button class="btn btn-sm ${P.compact?'btn-accent':''}" onclick="P.compact=!P.compact; saveUserPrefs(); render();">${P.compact?'Compact Mode: ON':'Compact Mode: OFF'}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       14. VIEW: DEVELOPER OPTIONS (Strict Lead Dev vs Dev Team permissions)
+       ========================================================================= */
+    function viewDev() {
+      const lead = isLeadDev();
+      const b = G.branding;
+      return `
+        <div class="surface mb-3 flex wrap items-center justify-between gap-2" style="border-color:var(--primary);">
+          <div>
+            <h1 class="text-2xl black" style="color:var(--primary);">🛠️ ${t('dev')}</h1>
+            <div class="text-xs muted">Logged in as <strong>${getUser().name}</strong> (${lead ? 'LEAD DEVELOPER — Full Authority' : 'DEV TEAM — Restricted Core Branding'})</div>
+          </div>
+          <div class="flex wrap gap-1">
+            <button class="btn btn-accent btn-sm" onclick="exportGlobalJSON()">⬇ Export Global JSON</button>
+            <button class="btn btn-sm" onclick="document.getElementById('importJsonInput').click()">⬆ Import JSON</button>
+          </div>
+        </div>
+
+        <div class="grid g-2">
+          <!-- Locked Core Branding -->
+          <div class="surface flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <div class="bold text-lg">1. Core Platform Identity</div>
+              ${!lead ? '<span class="badge badge-lock">🔒 Locked for Dev Team</span>' : '<span class="badge badge-legend">Lead Unlocked</span>'}
+            </div>
+            <div><label class="label">Platform Name</label><input class="input" value="${b.platformName}" ${!lead?'disabled':''} oninput="if(isLeadDev()){G.branding.platformName=this.value; saveGlobal(); renderChrome();}" /></div>
+            <div><label class="label">Developer Studio Name</label><input class="input" value="${b.studioName}" ${!lead?'disabled':''} oninput="if(isLeadDev()){G.branding.studioName=this.value; saveGlobal(); renderChrome();}" /></div>
+            <div><label class="label">Lead Developer Name</label><input class="input" value="${b.leadDeveloper}" ${!lead?'disabled':''} oninput="if(isLeadDev()){G.branding.leadDeveloper=this.value; saveGlobal(); renderChrome();}" /></div>
+            <div class="flex gap-2 mt-1">
+              <label class="btn btn-sm w-full" style="cursor:pointer;">📤 Upload Logo<input type="file" accept="image/*" class="hidden" onchange="fileToB64(event, u=>{G.branding.logoUrl=u; saveGlobal(); renderChrome(); toast('Global Logo Updated!');})" /></label>
+              <label class="btn btn-sm w-full" style="cursor:pointer;">🖼 Upload Banner<input type="file" accept="image/*" class="hidden" onchange="fileToB64(event, u=>{G.branding.heroUrl=u; saveGlobal(); toast('Global Banner Updated!');})" /></label>
+            </div>
+          </div>
+
+          <!-- Dynamic Custom Pages -->
+          <div class="surface flex-col gap-2">
+            <div class="bold text-lg">2. Add / Remove Custom Sections & Pages</div>
+            <form onsubmit="addCustomPage(event)" class="flex-col gap-2">
+              <div class="grid g-2" style="grid-template-columns:80px 1fr;">
+                <input id="cpIcon" class="input" value="📢" placeholder="Icon" />
+                <input id="cpTitle" class="input" placeholder="Page Title" required />
+              </div>
+              <textarea id="cpContent" class="textarea" rows="2" placeholder="Content text..." required></textarea>
+              <button type="submit" class="btn btn-primary btn-sm">+ Add Page to Menu Drawer</button>
+            </form>
+            <div class="flex-col gap-1 mt-1">
+              ${G.customPages.map(cp => `
+                <div class="stat-box flex items-center justify-between" style="padding:6px 10px;">
+                  <span class="text-xs bold">${cp.icon} ${cp.title}</span>
+                  <div class="flex gap-1">
+                    <button class="btn btn-sm" onclick="const x=G.customPages.find(z=>z.id==='${cp.id}'); x.visible=!x.visible; saveGlobal(); render();">${cp.visible?'Hide':'Show'}</button>
+                    <button class="btn btn-danger btn-sm" onclick="G.customPages=G.customPages.filter(z=>z.id!=='${cp.id}'); saveGlobal(); render();">✕</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Dev Team Sub-Account Management (Lead Dev Only) -->
+          <div class="surface flex-col gap-2">
+            <div class="bold text-lg">3. Dev Team Sub-Accounts</div>
+            ${lead ? `
+              <form onsubmit="createDevTeamAccount(event)" class="flex-col gap-2">
+                <input id="dtName" class="input" placeholder="Member Name" required />
+                <div class="grid g-2">
+                  <input id="dtUid" class="input" placeholder="User ID (e.g. dev_02)" required />
+                  <input id="dtEmail" type="email" class="input" placeholder="Email" required />
+                </div>
+                <input id="dtPass" type="password" class="input" placeholder="Password" required />
+                <button type="submit" class="btn btn-accent btn-sm">+ Create Dev Team Account</button>
+              </form>
+            ` : `<div class="text-xs muted">Only the Lead Developer can create or remove Dev Team accounts.</div>`}
+            <div class="flex-col gap-1 mt-1">
+              ${G.users.filter(u=>u.role==='lead_dev'||u.role==='dev_team').map(u=>`<div class="stat-box flex items-center justify-between text-xs"><span>${roleIcon(u.role)} ${u.name} (<code>${u.userId}</code>)</span><span>${u.email}</span></div>`).join('')}
+            </div>
+          </div>
+
+          <!-- Add Global Player -->
+          <div class="surface flex-col gap-2">
+            <div class="bold text-lg">4. Add Global Player</div>
+            <form onsubmit="devAddPlayer(event)" class="flex-col gap-2">
+              <input id="dpName" class="input" placeholder="Player Name" required />
+              <div class="grid g-3">
+                <select id="dpSport" class="select"><option>Cricket</option><option>Kabaddi</option><option>Football</option></select>
+                <input id="dpRole" class="input" placeholder="Role" value="All-Rounder" />
+                <input id="dpRating" type="number" class="input" value="88" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">+ Add Player Globally</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function addCustomPage(e) {
+      e.preventDefault();
+      G.customPages.push({
+        id: 'cp_' + Date.now(),
+        icon: document.getElementById('cpIcon').value.trim() || '📄',
+        title: document.getElementById('cpTitle').value.trim(),
+        content: document.getElementById('cpContent').value.trim(),
+        visible: true
+      });
+      saveGlobal(); render(); toast('Custom page added to Menu Drawer for everyone!', 'var(--accent)');
+    }
+    function createDevTeamAccount(e) {
+      e.preventDefault();
+      if (!isLeadDev()) return;
+      const uid = document.getElementById('dtUid').value.trim();
+      const email = document.getElementById('dtEmail').value.trim().toLowerCase();
+      G.users.push({
+        id: uid, userId: uid, username: uid,
+        name: document.getElementById('dtName').value.trim(),
+        email, pass: document.getElementById('dtPass').value,
+        role: 'dev_team', team: '07 Studios Team', purse: 2000
+      });
+      saveGlobal(); render(); toast('Dev Team account created!', 'var(--accent)');
+    }
+    function devAddPlayer(e) {
+      e.preventDefault();
+      const name = document.getElementById('dpName').value.trim();
+      const sport = document.getElementById('dpSport').value;
+      const emoji = sport==='Cricket'?'🏏':sport==='Kabaddi'?'🤼':'⚽';
+      G.players.unshift({
+        id: 'p_'+Date.now(), name, sport, role: document.getElementById('dpRole').value.trim(),
+        rarity: 'Rare', rating: Number(document.getElementById('dpRating').value)||85,
+        basePrice: 90, soldPrice: 0, status: 'AVAILABLE', team: 'Free Agent', num: '07',
+        age: 22, city: 'India', matches: 0, runs: 0, wickets: 0, sr: 0, avg: 0, followers: 0,
+        bio: 'Added by Developer Console.', img: makePlayerSVG(name, sport, '#1e3a8a', P.primary, '07', emoji)
+      });
+      saveGlobal(); render(); toast('Global player added!', 'var(--accent)');
+    }
+    function fileToB64(e, cb) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = ev => cb(ev.target.result); r.readAsDataURL(f); e.target.value = '';
+    }
+    function exportGlobalJSON() {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(G,null,2)],{type:'application/json'})); a.download = 'apex-global-backup.json'; a.click();
+    }
+    function importGlobalJSON(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = ev => { try { const p=JSON.parse(ev.target.result); if(p.branding && p.players){ G=p; saveGlobal(); render(); toast('Global DB imported!'); } } catch { toast('Invalid JSON','#ef4444'); } };
+      r.readAsText(f); e.target.value = '';
+    }
+
+    /* =========================================================================
+       15. STRICT AUTH MODAL (NO DEMO BUTTONS — Email/Username/Password Only)
+       ========================================================================= */
+    function openAuth(mode = 'login', roleTab = 'fan') {
+      const body = document.getElementById('authModalBody');
+      body.innerHTML = `
+        <h2 class="text-xl black mb-2">${mode==='login' ? '🔐 Account Login' : '📝 Create Account'}</h2>
+        <div class="flex wrap gap-1 mb-2">
+          <button class="btn btn-sm ${mode==='login'?'btn-primary':''}" onclick="openAuth('login','${roleTab}')">Login</button>
+          ${roleTab!=='dev' ? `<button class="btn btn-sm ${mode==='signup'?'btn-accent':''}" onclick="openAuth('signup','${roleTab}')">Register</button>` : ''}
+        </div>
+        <div class="flex wrap gap-1 mb-3">
+          <button class="btn btn-sm ${roleTab==='fan'?'btn-accent':''}" onclick="openAuth('${mode}','fan')">⭐ Fan</button>
+          <button class="btn btn-sm ${roleTab==='player'?'btn-accent':''}" onclick="openAuth('${mode}','player')">🏏 Player</button>
+          <button class="btn btn-sm ${roleTab==='owner'?'btn-accent':''}" onclick="openAuth('${mode}','owner')">🏢 Owner</button>
+          <button class="btn btn-sm ${roleTab==='dev'?'btn-primary':''}" onclick="openAuth('login','dev')">🛠️ Developer</button>
+        </div>
+
+        ${roleTab === 'dev' ? `
+          <form onsubmit="doDevLogin(event)" class="flex-col gap-2">
+            <div><label class="label">Developer User ID</label><input id="dlUid" class="input" placeholder="e.g. dev_lead" required /></div>
+            <div><label class="label">Developer Email</label><input id="dlEmail" type="email" class="input" placeholder="lead@bhaiyaamalik07.studio" required /></div>
+            <div><label class="label">Developer Password</label><input id="dlPass" type="password" class="input" placeholder="Password" required /></div>
+            <button class="btn btn-primary w-full" type="submit">Unlock Developer Console</button>
+          </form>
+        ` : mode === 'login' ? `
+          <form onsubmit="doUserLogin(event,'${roleTab}')" class="flex-col gap-2">
+            <div><label class="label">Email or Username</label><input id="ulId" class="input" placeholder="Enter email or username" required /></div>
+            <div><label class="label">Password</label><input id="ulPass" type="password" class="input" placeholder="Password" required /></div>
+            <button class="btn btn-primary w-full" type="submit">Sign In as ${roleLabel(roleTab)}</button>
+          </form>
+        ` : `
+          <form onsubmit="doRegister(event,'${roleTab}')" class="flex-col gap-2">
+            <div><label class="label">Full Name</label><input id="rgName" class="input" placeholder="Your full name" required /></div>
+            <div class="grid g-2">
+              <div><label class="label">Username</label><input id="rgUser" class="input" placeholder="username" required /></div>
+              <div><label class="label">Email</label><input id="rgEmail" type="email" class="input" placeholder="you@email.com" required /></div>
+            </div>
+            <div><label class="label">Password</label><input id="rgPass" type="password" class="input" placeholder="Create password" required /></div>
+            ${roleTab==='owner' ? `<div><label class="label">Team / Franchise Name</label><input id="rgTeam" class="input" placeholder="e.g. Solapur Warriors" required /></div>` : ''}
+            <button class="btn btn-accent w-full" type="submit">Create ${roleLabel(roleTab)} Account</button>
+          </form>
+        `}
+      `;
+      openModal('authModal');
+    }
+
+    function doDevLogin(e) {
+      e.preventDefault();
+      const uid = document.getElementById('dlUid').value.trim();
+      const em = document.getElementById('dlEmail').value.trim().toLowerCase();
+      const pw = document.getElementById('dlPass').value;
+      const u = G.users.find(x => (x.role==='lead_dev'||x.role==='dev_team') && x.userId===uid && x.email.toLowerCase()===em && x.pass===pw);
+      if (!u) { toast('Invalid Developer User ID, Email or Password!', '#ef4444'); return; }
+      setSessionId(u.id); P = loadUserPrefs(u.id); logActivity('Logged into Developer Console');
+      closeModal('authModal'); tab = 'dev'; render();
+      toast(`Welcome ${u.name}!`, 'var(--accent)');
+    }
+
+    function doUserLogin(e, role) {
+      e.preventDefault();
+      const id = document.getElementById('ulId').value.trim().toLowerCase();
+      const pw = document.getElementById('ulPass').value;
+      const u = G.users.find(x => x.role===role && (x.email.toLowerCase()===id || x.username.toLowerCase()===id) && x.pass===pw);
+      if (!u) { toast('Invalid email/username or password for this role!', '#ef4444'); return; }
+      setSessionId(u.id); P = loadUserPrefs(u.id); logActivity('Signed in');
+      closeModal('authModal'); render();
+      toast(`Welcome back, ${u.name}! Your personal theme loaded.`, 'var(--accent)');
+    }
+
+    function doRegister(e, role) {
+      e.preventDefault();
+      const name = document.getElementById('rgName').value.trim();
+      const username = document.getElementById('rgUser').value.trim().toLowerCase();
+      const email = document.getElementById('rgEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('rgPass').value;
+      if (G.users.some(x => x.email.toLowerCase()===email || x.username.toLowerCase()===username)) {
+        toast('Email or username already registered!', '#ef4444'); return;
+      }
+      const teamName = role==='owner' ? document.getElementById('rgTeam').value.trim() : 'Free Agent';
+      const nu = { id: 'u_'+Date.now(), userId: username, username, name, email, pass, role, team: teamName, purse: role==='owner'?1500:500, joined: new Date().toISOString().slice(0,10) };
+      G.users.push(nu);
+      if (role === 'owner' && teamName) {
+        G.teams.push({ id: 't_'+Date.now(), name: teamName, short: teamName.slice(0,3).toUpperCase(), color: P.primary, purse: 1500, followers: 1, owner: name });
+      }
+      if (role === 'player') {
+        G.players.unshift({ id:'p_'+Date.now(), name, sport:'Cricket', role:'All-Rounder', rarity:'Rising', rating:83, basePrice:80, soldPrice:0, status:'AVAILABLE', team:'Free Agent', num:'07', age:21, city:'India', matches:0, runs:0, wickets:0, sr:0, avg:0, followers:1, bio:'Newly registered player.', img: makePlayerSVG(name,'Cricket','#1e3a8a',P.primary,'07','🏏') });
+      }
+      saveGlobal();
+      setSessionId(nu.id); P = loadUserPrefs(nu.id); logActivity(`Registered as ${roleLabel(role)}`);
+      closeModal('authModal'); tab = 'profile'; render();
+      toast(`Account created! Your settings are isolated to you.`, 'var(--accent)');
+    }
+
+    function doLogout() {
+      setSessionId(''); P = loadUserPrefs(''); tab = 'home';
+      toggleDrawer(false); render();
+      toast('Logged out. Viewing guest defaults.');
+    }
+
+    /* =========================================================================
+       16. BOOT
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+      setInterval(() => {
+        if (G.auction.running && tab === 'auction') {
+          if (G.auction.timer > 0) {
+            G.auction.timer--;
+            const el = document.getElementById('aucT'); if (el) el.textContent = G.auction.timer + 's';
+          } else hammerSell();
+        }
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
